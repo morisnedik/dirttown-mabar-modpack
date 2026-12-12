@@ -1,0 +1,8 @@
+# Dirt Town Native Mod Runtime 0.6.10-rc9 configuration
+# Chainloads Mod Loader 3.0.0 (dt_chainload_modloader3.dll) alongside Core Optimizations 0.5.0.
+[ui]
+mods_menu = true
+hotkey = "auto"
+
+[chainload]
+"dt_chainload_modloader3.dll" = true

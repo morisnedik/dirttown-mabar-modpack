@@ -1,0 +1,42 @@
+# Caterpillar pack for Dirt Town 0.2.0 (Mod Loader 3.0.0)
+#   dozer           Caterpillar D8T (fixed blade/cylinder rig & headlights)
+#   excavator       Caterpillar 374F + tiltrotator (fixed XMOR bucket)
+#   planing_bucket  AMI XMOR 2.3 m digging bucket (fixed vertical orientation)
+# Plus strobe warning lights tweak.
+name = "Caterpillar"
+version = "1.7.0"
+author = "ACER"
+description = "Caterpillar 374F excavator, Caterpillar D8T dozer (blade fixed), AMI XMOR bucket (orientation fixed), strobe warning lights."
+loader = "2.0"
+enabled = true
+needs = ["machines/excavator.mesh", "machines/tiltrotator.mesh", "machines/dozer.mesh", "machines/planing_bucket.mesh"]
+
+[[site_edit]]
+file = "look.toml"
+find = "rate = 2.0"
+replace = "rate = 3.2"
+
+[[site_edit]]
+file = "look.toml"
+find = "rate_spread = 0.1"
+replace = "rate_spread = 0.05"
+
+[[site_edit]]
+file = "look.toml"
+find = "sharpness = 6.0"
+replace = "sharpness = 42.0"
+
+[[site_edit]]
+file = "look.toml"
+find = "peak = 2.0"
+replace = "peak = 4.5"
+
+[[site_edit]]
+file = "look.toml"
+find = "core_white = 0.6"
+replace = "core_white = 0.85"
+
+[[site_edit]]
+file = "look.toml"
+find = "light = 2.6"
+replace = "light = 0.0"

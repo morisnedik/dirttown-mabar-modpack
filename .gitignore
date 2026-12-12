@@ -1,0 +1,4 @@
+*.log
+*.bak
+.cache/
+_mod_backup_*/

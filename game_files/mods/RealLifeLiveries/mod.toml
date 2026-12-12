@@ -1,0 +1,84 @@
+# Real-life liveries with 3D TrueType decals, rebuilt for Dirt Town Mod Loader 2.0 on the 2026-12-07 game data.
+# Meshes are full models (decals are geometry); colours and paints are site edits on the game's
+# own TOML files, so the game's own updates (lamps, tell-tales, physics) are kept.
+name = "Real-life liveries"
+version = "3.1"
+author = "ACER"
+description = "Volvo EC210DL excavator, CAT dozer, Komatsu WA500 loader, Komatsu HM460 hauler, extra paints."
+loader = "2.0"
+enabled = true
+needs = ["machines/large_loader.mesh", "machines/hauler.mesh"]
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "color = [0.898, 0.655, 0.216]"
+replace = "color = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "trim = [0.27, 0.29, 0.30]"
+replace = "trim = [0.14, 0.14, 0.16]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "body = [0.898, 0.655, 0.216]"
+replace = "body = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "rims = [0.898, 0.655, 0.216]"
+replace = "rims = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "arm = [0.27, 0.29, 0.30]"
+replace = "arm = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "bucket = [0.27, 0.29, 0.30]"
+replace = "bucket = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/large_loader.toml"
+find = "fenders = [0.16, 0.17, 0.19]"
+replace = "fenders = [0.14, 0.14, 0.16]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "color = [0.95, 0.72, 0.18]"
+replace = "color = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "trim = [0.27, 0.29, 0.30]"
+replace = "trim = [0.15, 0.16, 0.18]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "body = [0.95, 0.72, 0.18]"
+replace = "body = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "bed = [0.95, 0.72, 0.18]"
+replace = "bed = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "rims = [0.95, 0.72, 0.18]"
+replace = "rims = [0.96, 0.72, 0.02]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "frame = [0.16, 0.17, 0.19]"
+replace = "frame = [0.15, 0.16, 0.18]"
+
+[[site_edit]]
+file = "machines/hauler.toml"
+find = "mudguards = [0.16, 0.17, 0.19]"
+replace = "mudguards = [0.15, 0.16, 0.18]"
+
+[[site_edit]]
+file = "paints.toml"
+append = "\n[[paint]]\nkey = \"volvo_yellow\"\nname = \"Volvo Yellow\"\ncolor = [0.95, 0.76, 0.08]\n[[paint]]\nkey = \"volvo_grey\"\nname = \"Volvo Slate Grey\"\ncolor = [0.23, 0.24, 0.26]\n[[paint]]\nkey = \"komatsu_yellow\"\nname = \"Komatsu Yellow\"\ncolor = [0.96, 0.72, 0.02]\n[[paint]]\nkey = \"komatsu_blue\"\nname = \"Komatsu Blue\"\ncolor = [0.04, 0.17, 0.46]\n[[paint]]\nkey = \"cat_yellow\"\nname = \"CAT Yellow\"\ncolor = [1.00, 0.78, 0.06]\n[[paint]]\nkey = \"hitachi_orange\"\nname = \"Hitachi Orange\"\ncolor = [0.91, 0.36, 0.02]\n[[paint]]\nkey = \"hino_lime\"\nname = \"Hino Lime\"\ncolor = [0.65, 0.88, 0.07]\n"
