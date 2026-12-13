@@ -369,8 +369,6 @@ tyre_freq = 3.0
 tyre_damping = 1.0
 rim_radius = 0.32
 friction = 1.0
-longitudinal_friction = 1.0
-lateral_friction = 1.0
 wear = 3
 tyre_pressure = 280
 shear_gain = 1
@@ -416,8 +414,6 @@ spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
 part = "cab_seat"
 fov_deg = 80
 chase_focus = { body = "front_frame", at = [0.0, 1.2, 0.5], up = 1.0 }
-chase_set = "work"
-chase_distance_scale = 1.3
 float = "float"
 
 # Controls. The pad is laid out in two layers so that no chord ever shares its second button with anything bound
@@ -734,8 +730,6 @@ driveline_hiss = 0.06
 driveline_hz = 950
 driveline_speed = 8.0
 driveline_hiss_hz = 420
-ground_gravel = "tyres_gravel.wav"
-ground_gravel_gain = 0.6
 ground_speed = 3.0
 
 [[horn]]
