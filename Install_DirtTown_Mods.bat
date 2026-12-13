@@ -20,7 +20,7 @@ echo     3. Mod Loader 3.0.0 (chainloaded otomatis)
 echo     4. CAT 374F XMOR + Hino 500 FM 260 JD (Official Format 2 Add-on)
 echo     5. CAT 395 V24 (4 varian, 3D CAT badge, driver ^& cab HUD)
 echo     6. Class 8 Crawler Dozer (3D CAT D8T badge, driver ^& grade HUD)
-echo     7. Terra G240 Road Grader 0.1.1 + Vehicle Framework 0.2.2
+echo     7. Road Grading - Cat 140H Motor Grader (Official Format 2)
 echo     8. CAEG Smooth Grading 1.2.0 (F7 smooth, G snap, L anchor)
 echo     9. Real-Life Liveries (Komatsu WA500, HM460) + Performance Optimizer
 echo     * Excavator ^& semua bucket vanilla TETAP utuh (tidak ditimpa).
@@ -149,7 +149,6 @@ if exist "%DT_APPDATA%" (
     for /d %%U in ("%DT_APPDATA%\*") do (
         if exist "%%~fU" (
             if not exist "%%~fU\mods" mkdir "%%~fU\mods" >nul 2>&1
-            if exist "%%~fU\mods\dtm_road_grading" rmdir /s /q "%%~fU\mods\dtm_road_grading" >nul 2>&1
             for /d %%M in ("%GAME_DIR%\mods\*") do (
                 if exist "%%~fM\official" (
                     for /d %%O in ("%%~fM\official\*") do (
@@ -176,8 +175,8 @@ echo   SELESAI! Modpack Dirt Town 0.2.0 siap dimainkan ^& mabar!
 echo ====================================================================
 echo   Kontrol in-game:
 echo     - F10 : Spawner (FROM MODS: CAT 374F XMOR, CAT 395 x4, Hino 500,
-echo             Class 8 Dozer x2; Stock vanilla utuh!)
-echo     - F8  : Menu Native Mods (Core, MP Opt, Terra G240 Road Grader)
+echo             Class 8 Dozer x2, Cat 140H Grader; Stock vanilla utuh!)
+echo     - F8  : Menu Native Mods (Core ^& Multiplayer Optimizations)
 echo     - F7 / G / L : CAEG Smooth Grading (Smooth / Snap / Anchor)
 echo.
 echo   Catatan mabar:

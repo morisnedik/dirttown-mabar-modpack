@@ -1,0 +1,90 @@
+# The Cat 140H's rig. Hubs: 0, 1 the front axle (right, left); 2, 3 the tandems' front axle; 4, 5 their rear axle.
+# Frames: 0 the rear frame at the item's origin, 1 the front frame. Angles 0 and 1: the right and left walking beams.
+
+[[road_wheel]]
+part = "wheel_fr"
+wheel = 0
+
+[[road_wheel]]
+part = "wheel_fl"
+wheel = 1
+
+[[road_wheel]]
+part = "wheel_mr"
+wheel = 2
+
+[[road_wheel]]
+part = "wheel_ml"
+wheel = 3
+
+[[road_wheel]]
+part = "wheel_rr"
+wheel = 4
+
+[[road_wheel]]
+part = "wheel_rl"
+wheel = 5
+
+# The front axle beam between its hubs, rocking as the struts take a bump on one side.
+[[rigid_axle]]
+part = "front_axle"
+wheels = [0, 1]
+frame = 1
+
+# The tandem cases on the cross shaft, each rocking with its side's beam.
+[[beam]]
+part = "tandem_r"
+frame = 0
+at = [0.0, 0.6, -2.7]
+axis = [1.0, 0.0, 0.0]
+angle = 0
+
+[[beam]]
+part = "tandem_l"
+frame = 0
+at = [0.0, 0.6, -2.7]
+axis = [1.0, 0.0, 0.0]
+angle = 1
+
+# Lift cylinders, trunnion-mounted on the saddle: the barrel at its trunnion aimed at the rod's pin on the drawbar.
+[[cylinder]]
+base = "lift_l_barrel_eye"
+end = "lift_l_rod_eye"
+barrel = "lift_l_barrel"
+shaft = "lift_l_rod"
+barrel_length_m = 0.56
+pin_axis = [1.0, 0.0, 0.0]
+
+[[cylinder]]
+base = "lift_r_barrel_eye"
+end = "lift_r_rod_eye"
+barrel = "lift_r_barrel"
+shaft = "lift_r_rod"
+barrel_length_m = 0.56
+pin_axis = [1.0, 0.0, 0.0]
+
+# The centershift: barrel on the drawbar, rod on the linkbar, which turns with the saddle.
+[[cylinder]]
+base = "centershift_barrel_eye"
+end = "centershift_rod_eye"
+barrel = "centershift_barrel"
+shaft = "centershift_rod"
+barrel_length_m = 0.80
+pin_axis = [0.0, 1.0, 0.0]
+
+# The ripper's upper links, rigid: drawn as a barrel whose shaft is an empty stub.
+[[cylinder]]
+base = "ripper_link_l_base"
+end = "ripper_link_l_eye"
+barrel = "ripper_link_l"
+shaft = "ripper_link_l_stub"
+barrel_length_m = 0.748
+pin_axis = [1.0, 0.0, 0.0]
+
+[[cylinder]]
+base = "ripper_link_r_base"
+end = "ripper_link_r_eye"
+barrel = "ripper_link_r"
+shaft = "ripper_link_r_stub"
+barrel_length_m = 0.748
+pin_axis = [1.0, 0.0, 0.0]

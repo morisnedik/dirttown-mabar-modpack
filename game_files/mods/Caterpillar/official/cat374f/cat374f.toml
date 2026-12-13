@@ -2,6 +2,7 @@ name = "CAT 374F XMOR"
 
 [scripts]
 step = "cat374f_step.luau"
+cab = "cat374f_cab.luau"
 
 [model]
 file = "cat374f.mesh"
@@ -461,8 +462,8 @@ name = "cab_hud"
 hold = "hold"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
-from_needle = [-0.065, 0.055, -0.010]
-half = [0.105, 0.068]
+from_needle = [0.0306, 0.0445, 0.0558]
+half = [0.0901, 0.0595]
 rev = "engine.rpm"
 rev_full = 2200
 gauge_s = 0.15

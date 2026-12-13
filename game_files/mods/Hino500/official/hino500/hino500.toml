@@ -149,10 +149,6 @@ on = "cab_seat"
 hands = [{ part = "cab_wheel", mark = "grip_l" }, { part = "cab_wheel", mark = "grip_r" }]
 feet = [{}, {}]
 
-[driver.rim]
-wheel_ratio = 9.0
-wheel_rate_deg = 420
-
 [[engine]]
 name = "engine"
 seat = "cab"

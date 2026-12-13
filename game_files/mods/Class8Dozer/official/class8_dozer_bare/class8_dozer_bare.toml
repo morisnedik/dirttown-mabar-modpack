@@ -3,6 +3,7 @@ name = "Class 8 Crawler Dozer (no ripper)"
 [scripts]
 step = "class8_dozer_bare.luau"
 render = "class8_dozer_bare_render.luau"
+cab = "class8_dozer_bare_cab.luau"
 [tune]
 hold_gain = { value = 10.0, min = 0.0, max = 50.0 }           # of a full lift lever per metre the edge stands off the held grade
 hold_release = { value = 0.1, min = 0.0, max = 0.5 }          # share of a full lever that lets the hold go
@@ -385,8 +386,8 @@ feet = [{}, {}]
 name = "grade_screen"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
-from_needle = [-0.065, 0.055, -0.010]
-half = [0.105, 0.068]
+from_needle = [0.0552, 0.0514, 0.0430]
+half = [0.1007, 0.0665]
 hold = "hold"
 rev = "engine.rpm"
 rev_full = 2500

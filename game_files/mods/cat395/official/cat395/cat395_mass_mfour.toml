@@ -2,6 +2,7 @@ name = "CAT 395 Mass 4-tooth"
 
 [scripts]
 step = "cat395_mass_mfour_step.luau"
+cab = "cat395_cab.luau"
 
 [model]
 file = "cat395_mass_mfour.mesh"
@@ -447,8 +448,8 @@ name = "cab_hud"
 hold = "hold"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
-from_needle = [-0.065, 0.055, -0.010]
-half = [0.105, 0.068]
+from_needle = [0.0282, 0.0444, 0.0533]
+half = [0.0869, 0.0574]
 rev = "engine.rpm"
 rev_full = 2200
 gauge_s = 0.15
