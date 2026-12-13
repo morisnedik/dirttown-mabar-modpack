@@ -16,10 +16,12 @@ echo.
 echo   Mod yang akan dipasang:
 echo     1. Native Mod Runtime 0.6.10-rc9 + Core Optimizations 0.5.0
 echo     2. Mod Loader 3.0.0 (chainloaded otomatis)
-echo     3. Caterpillar Pack (CAT D8T Dozer, CAT 374F, AMI XMOR Bucket)
-echo     4. Road Grading (CAT 140H Motor Grader - Official Format 2)
-echo     5. Real-Life Liveries (Komatsu WA500, HM460, Extra Paints)
-echo     6. Performance Optimizer (0.2.0 fixed)
+echo     3. Class 8 Crawler Dozer V1.0 (Ripper + Bare - Official Format 2)
+echo     4. CAT 395 V24 Excavator (4 varian bucket fixed - Official Format 2)
+echo     5. Road Grading (CAT 140H Motor Grader - Official Format 2)
+echo     6. CAEG Smooth Grading 1.2.0 (F7 smooth, G snap, L anchor)
+echo     7. Caterpillar 374F + AMI XMOR Bucket + Real-Life Liveries
+echo     8. Performance Optimizer (0.2.0 fixed)
 echo.
 echo   * Aman: dirttown.exe, data.pack, dan save game TIDAK disentuh.
 echo   * Backup otomatis dibuat jika sudah ada mod sebelumnya.
@@ -139,17 +141,22 @@ copy /Y "%SRC_FILES%\dt_mods.toml" "%GAME_DIR%\dt_mods.toml" >nul
 xcopy /E /I /Y /Q "%SRC_FILES%\dt_mods" "%GAME_DIR%\dt_mods" >nul
 xcopy /E /I /Y /Q "%SRC_FILES%\mods" "%GAME_DIR%\mods" >nul
 
-:: 6. Sinkronkan Road Grading (official format 2) ke semua profil AppData Dirt Town
-set "RG_SRC=%GAME_DIR%\mods\RoadGrading\official\dtm_road_grading"
+:: 6. Sinkronkan SEMUA official format 2 mods ke semua profil AppData Dirt Town
 set "DT_APPDATA=%APPDATA%\Dirt Town"
-if exist "%RG_SRC%\mod.toml" (
-    if exist "%DT_APPDATA%" (
-        for /d %%U in ("%DT_APPDATA%\*") do (
-            if exist "%%~fU" (
-                echo [INFO] Sinkronisasi Road Grading ke profil: %%~nxU
-                if not exist "%%~fU\mods" mkdir "%%~fU\mods" >nul 2>&1
-                if exist "%%~fU\mods\dtm_road_grading" rmdir /s /q "%%~fU\mods\dtm_road_grading" >nul 2>&1
-                xcopy /E /I /Y /Q "%RG_SRC%" "%%~fU\mods\dtm_road_grading" >nul
+if exist "%DT_APPDATA%" (
+    for /d %%U in ("%DT_APPDATA%\*") do (
+        if exist "%%~fU" (
+            if not exist "%%~fU\mods" mkdir "%%~fU\mods" >nul 2>&1
+            for /d %%M in ("%GAME_DIR%\mods\*") do (
+                if exist "%%~fM\official" (
+                    for /d %%O in ("%%~fM\official\*") do (
+                        if exist "%%~fO\mod.toml" (
+                            echo [INFO] Sinkronisasi official mod %%~nxO ke profil: %%~nxU
+                            if exist "%%~fU\mods\%%~nxO" rmdir /s /q "%%~fU\mods\%%~nxO" >nul 2>&1
+                            xcopy /E /I /Y /Q "%%~fO" "%%~fU\mods\%%~nxO" >nul
+                        )
+                    )
+                )
             )
         )
     )
@@ -165,9 +172,10 @@ echo ====================================================================
 echo   SELESAI! Modpack Dirt Town 0.2.0 siap dimainkan ^& mabar!
 echo ====================================================================
 echo   Kontrol in-game:
-echo     - F10 : Spawner (Crawler Dozer = CAT D8T, Excavator = CAT 374F,
-echo             Planing Bucket = AMI XMOR, Road Grader = CAT 140H)
+echo     - F10 : Spawner (FROM MODS: Class 8 Dozer, CAT 395 x4, Road Grader 140H;
+echo             Stock: Excavator = CAT 374F, Planing Bucket = AMI XMOR)
 echo     - F8  : Menu Core Optimizations ^& Native Mods
+echo     - F7 / G / L : CAEG Smooth Grading (Smooth / Snap / Anchor)
 echo.
 echo   Catatan mabar:
 echo     Pastikan semua teman juga menjalankan Install_DirtTown_Mods.bat

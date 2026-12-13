@@ -1,0 +1,50 @@
+# CAEG Smooth Grading by Control Alt Elite Gamers
+name = "CAEG Smooth Grading"
+version = "1.2.0"
+author = "Control Alt Elite Gamers"
+description = "Rounds the grade between road grade sticks into a smooth curve instead of straight lines with a kink at every stick. The grade grid and the grade hold follow the same curve. F7 = on / off, L at a stick = anchor it."
+loader = "2.4"
+enabled = true
+game = ["5c25db8fe242"]
+needs = ["caeg_smooth_grading.dll"]
+events = ["frame"]
+
+[[setting]]
+name = "mode key"
+default = "F7"
+help = "Smoothing on / off (off = the game's straight lines)."
+
+[[setting]]
+name = "anchor key"
+default = "L"
+help = "Anchor and level: walk up to a grade stick and press it. The curve is pinned to the stick's exact height and the road levels out there (tie-ins, crests, dips). On a pass-through (G) anchor it switches to level; on a level anchor it removes it. Anchors are kept in mods\\caeg_smooth_grading\\anchors.txt."
+
+[[setting]]
+name = "snap key"
+default = "G"
+help = "Walk up to a grade stick and press it: the stick's height mark moves to the ground there, so it reads on grade. Open the stick's panel with F first. It presses the game's own mark-height keys for you, so the change syncs like any stick edit."
+
+[[setting]]
+name = "snap anchors"
+default = "on"
+help = "on: G also anchors the stick as pass-through: the curve goes exactly through the mark it set and keeps its slope flowing through the stick (no flat step). L anchors and levels instead (for tie-ins, crests and dips)."
+
+[[setting]]
+name = "strength key"
+default = "none"
+help = "Optional key to cycle the strength: 25, 50, 75, 100 %. none = no key (Shift+F7 is not recommended: the game's contour lines also change on it)."
+
+[[setting]]
+name = "smoothing"
+default = "on"
+help = "on or off (F7 writes this)."
+
+[[setting]]
+name = "strength"
+default = "100"
+help = "5-100 %: how much of each stretch the curve uses (the strength key writes this; read when the game starts)."
+
+[[setting]]
+name = "level_ends"
+default = "on"
+help = "on: the grade leaves the first stick and arrives at the last stick level, then eases into the slope. off: straight from the end sticks."

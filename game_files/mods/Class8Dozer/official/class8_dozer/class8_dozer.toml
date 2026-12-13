@@ -1,0 +1,458 @@
+name = "Class 8 Crawler Dozer"
+
+[scripts]
+step = "class8_dozer.luau"
+render = "class8_dozer_render.luau"
+[tune]
+hold_gain = { value = 10.0, min = 0.0, max = 50.0 }           # of a full lift lever per metre the edge stands off the held grade
+hold_release = { value = 0.1, min = 0.0, max = 0.5 }          # share of a full lever that lets the hold go
+float_at_stop_deg = { value = 1.0, min = 0.0, max = 5.0 }     # within this of the lift's bottom stop a floated blade floats
+shank_gain = { value = 0.3, min = 0.0, max = 2.0 }            # of a full pitch lever per degree the shank is off its set angle
+
+[model]
+file = "class8_dozer.mesh"
+rig = "class8_dozer_rig.toml"
+inside = ["cab_"]
+
+[[body]]
+name = "hull"
+part = "hull"
+mass = 29500
+center_of_mass = [0.0000, 1.0500, -0.1500]
+inertia_box = [3.20, 3.00, 5.40]
+friction = 0.6
+damping = { linear = 0.05, angular = 2.0 }
+hull = true
+shape = [
+  { box = [0.9015, 1.4350, 0.2988], at = [0.0000, 2.0350, -1.9012], grains = true },
+  { box = [0.9000, 1.5231, 0.2988], at = [0.0000, 2.0269, -1.3038], grains = true },
+  { box = [0.9000, 1.5150, 0.2988], at = [0.0000, 2.0050, -0.7063], grains = true },
+  { box = [0.9000, 1.4590, 0.2988], at = [0.0000, 2.0610, -0.1088], grains = true },
+  { box = [0.9000, 1.4340, 0.2988], at = [0.0000, 2.0360, 0.4887], grains = true },
+  { box = [0.8600, 1.3617, 0.2988], at = [0.0000, 1.9637, 1.0862], grains = true },
+  { box = [0.7800, 1.2140, 0.2988], at = [0.0000, 1.8160, 1.6837], grains = true },
+  { box = [0.8200, 0.9780, 0.2988], at = [0.0000, 1.6220, 2.2812], grains = true },
+  { box = [0.1250, 1.1394, 0.5693], at = [0.9250, 2.2715, -1.3967], grains = true },
+  { box = [0.1060, 0.9261, 0.5693], at = [0.9440, 2.0582, -0.2580], grains = true },
+  { box = [0.1050, 0.9505, 0.5693], at = [0.9450, 2.0228, 0.8807], grains = true },
+  { box = [0.1250, 1.1394, 0.5693], at = [-0.9250, 2.2715, -1.3967], grains = true },
+  { box = [0.1060, 0.9261, 0.5693], at = [-0.9440, 2.0582, -0.2580], grains = true },
+  { box = [0.1050, 0.9505, 0.5693], at = [-0.9450, 2.0228, 0.8807], grains = true },
+]
+
+[[body]]
+name = "push_frame"
+part = "push_frame"
+origin = [0.0000, 0.5790, 1.5551]
+mass = 3000
+center_of_mass = [0.0000, 0.5790, 1.5551]
+inertia = "shapes"
+friction = 0.6
+sleeps = false
+solver = { velocity_steps = 40, position_steps = 8 }
+shape = [
+  { ground = false, box = [0.1219, 0.2478, 0.9900], at = [1.5119, 0.6014, 0.3500], grains = true },
+  { ground = false, box = [0.1650, 0.2846, 0.9900], at = [1.5550, 0.5646, 2.3300], grains = true },
+  { ground = false, box = [0.1219, 0.2478, 0.9900], at = [-1.5119, 0.6014, 0.3500], grains = true },
+  { ground = false, box = [0.1650, 0.2846, 0.9900], at = [-1.5550, 0.5646, 2.3300], grains = true },
+]
+
+[[body]]
+name = "blade"
+part = "blade"
+origin = [0.0000, 0.4200, 3.2000]
+mass = 4200
+center_of_mass = [0.0000, 0.8632, 3.3329]
+inertia = "shapes"
+cut = { sharpness = 0.025, face = { width = 4.04, height = 1.71, thickness = 0.10, at = [0.0000, 0.4200, 3.2000] } }
+shape = [
+  { profile = [[-0.380, 0.450], [-0.170, 0.273], [0.080, 0.128], [0.330, 0.039], [0.630, 0.006], [0.880, 0.034], [1.130, 0.140], [1.330, 0.175]], width = 4.04, thickness = 0.10, at = [0.0000, 0.4200, 3.2000], grains = true },
+]
+
+[[body]]
+name = "rip_link"
+part = "rip_link"
+origin = [0.0000, 0.9500, -2.0900]
+mass = 500
+center_of_mass = [0.0000, 1.0926, -2.7375]
+inertia = "shapes"
+sleeps = false
+shape = [
+  { ground = false, box = [0.0550, 0.2449, 0.7525], at = [0.5000, 1.0926, -2.7375] },
+  { ground = false, box = [0.0550, 0.2449, 0.7525], at = [-0.5000, 1.0926, -2.7375] },
+]
+
+[[body]]
+name = "ripper"
+part = "ripper"
+origin = [0.0000, 1.2400, -3.3900]
+mass = 1800
+center_of_mass = [0.0000, 1.1599, -3.5373]
+inertia = "shapes"
+cut = { sharpness = 0.03 }
+shape = [
+  { box = [0.0500, 0.0860, 0.2254], at = [0.0000, 0.7220, -3.4554], grains = true },
+  { box = [0.0450, 0.0860, 0.1345], at = [0.0000, 0.8940, -3.5555], grains = true },
+  { ground = false, box = [0.7350, 0.1800, 0.2122], at = [0.0000, 1.1800, -3.5398], grains = true },
+]
+
+[[joint]]
+name = "lift"
+kind = "hinge"
+parent = "hull"
+child = "push_frame"
+at = [0.0000, 0.6000, -0.4500]
+axis = [-1.0, 0.0, 0.0]
+min_deg = -9.5
+max_deg = 18
+
+[[joint]]
+name = "blade_mount"
+kind = "gimbal"
+parent = "push_frame"
+child = "blade"
+at = [0.0000, 0.4200, 3.2000]
+axes = [
+  { name = "level", axis = [1.0, 0.0, 0.0], set = true, reads = "lift" },
+  { name = "tilt", axis = [0.0, 0.0, -1.0], min_deg = -7, max_deg = 7 },
+  { name = "pitch", axis = [-1.0, 0.0, 0.0], min_deg = -8, max_deg = 8 },
+]
+
+[[joint]]
+name = "rip"
+kind = "hinge"
+parent = "hull"
+child = "rip_link"
+at = [0.0000, 0.9500, -2.0900]
+axis = [1.0, 0.0, 0.0]
+min_deg = -60
+max_deg = 8
+
+[[joint]]
+name = "rip_pitch"
+kind = "hinge"
+parent = "rip_link"
+child = "ripper"
+at = [0.0000, 1.2400, -3.3900]
+axis = [1.0, 0.0, 0.0]
+min_deg = -26
+max_deg = 78
+
+[[ram]]
+name = "lift_ram"
+joint = "lift"
+pump = "pump"
+ask = "blade_lift.value"
+rate_deg = 12
+force = 420000
+lever = 2
+inertia = 100000
+float_relief = 10000
+
+[[ram]]
+name = "tilt_ram"
+joint = "blade_mount.tilt"
+pump = "pump"
+ask = "blade_tilt.value"
+rate_deg = 12
+force = 160000
+lever = 1.97
+inertia = 13000
+
+[[ram]]
+name = "pitch_ram"
+joint = "blade_mount.pitch"
+pump = "pump"
+ask = "blade_pitch.value"
+rate_deg = 14
+force = 130000
+lever = 1.3
+inertia = 6000
+
+[[ram]]
+name = "ripper_ram"
+joint = "rip"
+pump = "pump"
+ask = "ripper.value"
+rate_deg = 14
+force = 420000
+lever = 1.3
+inertia = 9000
+
+[[ram]]
+name = "ripper_pitch_ram"
+joint = "rip_pitch"
+pump = "pump"
+ask = "ripper_pitch.value"
+rate_deg = 30
+force = 420000
+lever = 1.3
+inertia = 9000
+
+[[track_pair]]
+name = "tracks"
+x = 1.0400
+axle_y = 0.40
+stations = 7
+spacing = 0.5350
+radius = 0.40
+width = 0.61
+seat = 0.002
+friction = 1.0
+keyed = 1.0
+shear_gain = 1
+wear = 3
+flat_length = 0.5350
+longitudinal_friction = 1.5          # v11: 0.9 bogged far too easily (his test); between that and v8's 2.25 that never stalled
+lateral_friction = 0.45              # v13: 0.67 bogged on pivot turns (his test); push stays at 1.5 longitudinal
+rolling_resistance = 0.05
+compact_depth = 0.125                # v17: his "tracks deforming the terrain... about a quarter of what it is": 0.5 -> 0.125 (stock excavator 0.35). shear_gain left at 1: the game's contact readout puts shear beside grip, so it likely feeds push
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 0.9
+idle_rpm = 700
+rated_rpm = 1850
+power = 264000
+governor = { range = "range.position", range_rpm = [1300, 1850, 1850], load_rpm = 500, demand = "drive.push", demand_free = 0.3, demand_full = 0.75 }
+
+[[pump]]
+name = "pump"
+engine = "engine"
+
+[[hydrostatic_drive]]
+name = "drive"
+engine = "engine"
+tracks = "tracks"
+left = "travel.left"
+right = "travel.right"
+range = { share = "range.value" }
+rimpull = 659000                  # v9: was 1500000 (3.9 x weight, v5, for pivot turns): it out-pushed a buried cut. 659 kN = the real class 8 1st-gear pull. Tracks grip 0.9 x weight (longitudinal 0.9, was 2.25) so they spin first; side grip 0.4 (was 1.0) keeps the turn: drive over side drag stays at or above v5 (659/(0.4 x 383) = 4.3 vs 3.9; grip 0.9/0.4 = 2.25 vs 2.25/1.0)
+top_speed = 3.2
+stroke_s = 0.52
+brake_rise_s = 0.1
+pivot_speed = 0.36
+turn_speed = 0.24
+load_sense = 1.0
+
+[[seat]]
+name = "cab"
+body = "hull"
+eye = [0.0000, 2.9780, -0.8600]
+spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
+part = "cab_seat"
+fov_deg = 80
+chase_focus = { body = "blade", at = [0.0000, 0.0000, 3.6378], up = 2.0 }
+float = "float"
+
+
+[[control]]
+name = "throttle"
+label = "Throttle"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "-LS y"
+stick = "-left y"
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["left", "right"]
+key = "D / A"
+pad = "LS x"
+stick = "left x"
+
+[[control]]
+name = "blade_lift"
+label = "Blade lift"
+kind = "axis"
+ends = ["lower", "raise"]
+key = ["Down / Up", "LMB + mouse y"]
+pad = "LB + RS y"
+stick = "right y"
+
+[[control]]
+name = "blade_pitch"
+label = "Blade pitch"
+kind = "axis"
+ends = ["pitch forward", "pitch back"]
+key = "Z / X"
+pad = "d-pad down / d-pad up"
+
+[[control]]
+name = "blade_tilt"
+label = "Blade tilt"
+kind = "axis"
+ends = ["tilt right", "tilt left"]
+key = ["Left / Right", "RMB + -mouse x"]
+pad = "LB + -RS x"
+stick = "-right x"
+
+[[control]]
+name = "ripper"
+label = "Ripper"
+kind = "axis"
+ends = ["lower", "raise"]
+key = "E / Q"
+pad = "d-pad left / d-pad right"
+
+[[control]]
+name = "ripper_pitch"
+label = "Ripper pitch"
+kind = "axis"
+ends = ["tip in", "tip out"]
+key = "R / F"
+
+[[control]]
+name = "range"
+kind = "select"
+positions = [0.4, 0.7, 1.0]
+start = 2
+
+[[filter]]
+name = "travel"
+throttle = "throttle.value"
+steer = "steer.value"
+
+[[control]]
+name = "float"
+label = "Float"
+kind = "toggle"
+key = "N"
+pad = "B"
+
+[[control]]
+name = "horn"
+kind = "hold"
+label = "Horn"
+key = "M"
+
+[[grade_hold]]
+name = "hold"
+body = "hull"
+edge = { body = "blade", across = [1.0, 0.0, 0.0], width = 4.04 }
+engine = "engine"
+tilt_lock = true
+releases = "float"
+step = 0.02
+offset_max = 3.0
+
+[[recovery]]
+body = "blade"
+side = "front"
+at = [2.0100, 1.1200, 3.7900]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "blade"
+side = "front"
+at = [-2.0100, 1.1200, 3.7900]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "hull"
+side = "rear"
+at = [0.0000, 0.7300, -2.0900]
+through = [1.0, 0.0, 0.0]
+drawn = false
+
+[warning_light]
+part = "hull"
+at = [0.4500, 3.5600, -1.2500]
+
+[[lamp]]
+part = "hull"
+at = [0.7000, 3.3950, 0.4000]
+aim = [0.0000, -0.2873, 0.9578]
+
+[[lamp]]
+part = "hull"
+at = [0.9500, 3.8842, 2.0822]
+aim = [0.0000, -0.2425, 0.9701]
+
+[[lamp]]
+kind = "backup"
+part = "hull"
+at = [0.6200, 3.3950, -1.7700]
+aim = [0.0000, -0.3714, -0.9285]
+
+[[lamp]]
+kind = "tail"
+part = "hull"
+at = [0.8100, 3.4000, -1.7700]
+aim = [0.0000, -0.1483, -0.9889]
+
+[[lamp]]
+part = "hull"
+at = [-0.7000, 3.3950, 0.4000]
+aim = [0.0000, -0.2873, 0.9578]
+
+[[lamp]]
+part = "hull"
+at = [-0.9500, 3.8842, 2.0822]
+aim = [0.0000, -0.2425, 0.9701]
+
+[[lamp]]
+kind = "backup"
+part = "hull"
+at = [-0.6200, 3.3950, -1.7700]
+aim = [0.0000, -0.3714, -0.9285]
+
+[[lamp]]
+kind = "tail"
+part = "hull"
+at = [-0.8100, 3.4000, -1.7700]
+aim = [0.0000, -0.1483, -0.9889]
+
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+samples = [{ file = "eng_idle.wav", rpm = 950 }, { file = "eng_mid.wav", rpm = 1450 }, { file = "eng_work.wav", rpm = 2300 }]
+gain = 0.25
+load_lift = 0.45
+sample_gain = 1.57
+sample_load_db = 0.0
+start = { file = "eng_start.wav", gain = 1.0, fade_s = 0.5 }
+
+[[pump_voice]]
+pump = "pump"
+relief = { file = "relief.wav", gain = 0.25 }
+whine = true
+
+[[track_voice]]
+speeds = { left = "drive.left_speed", right = "drive.right_speed" }
+hits = ["track_hit_a.wav", "track_hit_b.wav", "track_hit_c.wav", "track_hit_d.wav", "track_hit_e.wav", "track_hit_f.wav", "track_hit_g.wav", "track_hit_h.wav", "track_hit_i.wav", "track_hit_j.wav", "track_hit_k.wav", "track_hit_l.wav"]
+beds = [{ file = "track_bed.wav", speed = 1.2 }]
+hit_gain = 0.8
+bed_gain = 1.6
+bed_stretch = 1.25
+full_speed = 1.5
+pick_spread = 0.35
+pitch_spread = 0.1
+level_spread_db = 2.0
+asphalt_hz = 20000
+dirt_hz = 5000
+grass_hz = 4500
+gravel_hz = 8000
+mud_hz = 2500
+snow_hz = 3000
+asphalt_gain = 2.0
+gravel_gain = 1.4
+
+[[klonk]]
+name = "klonk"
+files = ["klonk_a.wav", "klonk_b.wav", "klonk_c.wav", "klonk_d.wav", "klonk_e.wav", "klonk_f.wav", "klonk_g.wav", "klonk_h.wav"]
+spread = 0.35
+rattle_s = 0.12
+gain = 1.6
+pitch = 0.2
+
+[[horn]]
+control = "horn"
+file = "horn.wav"
+release_s = 3.71

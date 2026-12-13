@@ -1,0 +1,23 @@
+format = 2
+id = "cat395"
+name = "CAT 395"
+author = "Roughneck Modding Crew; Dirt Town conversion"
+version = 124
+
+[[item]]
+id = "cat395_gp_gfive"
+file = "cat395_gp_gfive.toml"
+
+[[item]]
+id = "cat395_gp_gseven"
+file = "cat395_gp_gseven.toml"
+
+[[item]]
+id = "cat395_mass_mfour"
+file = "cat395_mass_mfour.toml"
+
+[[item]]
+id = "cat395_mass_mfive"
+file = "cat395_mass_mfive.toml"
+
+

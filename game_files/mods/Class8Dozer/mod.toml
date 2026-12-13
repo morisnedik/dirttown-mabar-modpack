@@ -1,0 +1,6 @@
+name = "Class 8 Crawler Dozer"
+version = "1.0"
+author = "Kruulz"
+description = "Class 8 Crawler Dozer (with ripper and bare variants, official format 2)."
+loader = "3.0"
+enabled = true

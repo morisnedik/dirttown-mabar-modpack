@@ -1,0 +1,9 @@
+format = 2
+id = "class8_dozer"
+name = "Class 8 Crawler Dozer"
+author = "Kruulz"
+version = 17
+
+[[item]]
+id = "class8_dozer"
+file = "class8_dozer.toml"
