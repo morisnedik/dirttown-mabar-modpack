@@ -14,7 +14,6 @@ mass = 13500
 center_of_mass = [0.0, 0.85, 0.35]
 inertia_box = [2.4, 2.2, 7.8]
 friction = 0.4
-hull = true
 shape = [
   { box = [1.05, 0.32, 3.85], at = [0.0, 0.85, 0.05], ground = false },
   { box = [1.15, 0.95, 1.15], at = [0.0, 2.05, 2.75], ground = false },
@@ -172,19 +171,6 @@ engine = "engine"
 axles = ["front_axle", "tandem_front", "tandem_rear"]
 throttle = "throttle.value"
 park = "handbrake.value"
-steer = "steer.value"
-steer_max_deg = 40
-steer_rate = 0.9
-brake_torque = 16000
-max_speed = 22.0
-four_wheel_drive = true
-limited_slip = 3.0
-engine_torque = 3200
-torque_curve = [0.85, 1.0, 0.78]
-torque_peak_at = 0.58
-shift_up_frac = 0.9
-shift_down_idle = 1.55
-engine_inertia = 2.6
 gear_ratios = [6.2, 4.0, 2.5, 1.6, 1.0]
 reverse_ratios = [-6.2]
 differential_ratio = 4.6

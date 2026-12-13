@@ -445,11 +445,20 @@ pitch = 0.972
 seat = "seat"
 clip = "Drive_Excavator"
 on = "cab_seat_sprung"
-hands = [{ part = "cab_stick_l", mark = "cab_stick_l_grip" }, { part = "cab_stick_r", mark = "cab_stick_r_grip" }]
-feet = [{ part = "cab_travel_l", mark = "cab_travel_l_pad" }, { part = "cab_travel_r", mark = "cab_travel_r_pad" }]
+hands = [{ part = "cab_stick_l", mark = "grip" }, { part = "cab_stick_r", mark = "grip" }]
+feet = [{ part = "cab_travel_l", mark = "pad" }, { part = "cab_travel_r", mark = "pad" }]
+
+[[grade_hold]]
+name = "hold"
+body = "house"
+edge = { body = "bucket", across = [1.0, 0.0, 0.0], width = 1.44 }
+engine = "engine"
+step = 0.02
+offset_max = 3.0
 
 [[screen]]
 name = "cab_hud"
+hold = "hold"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
 from_needle = [-0.065, 0.055, -0.010]
