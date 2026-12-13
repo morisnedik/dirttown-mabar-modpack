@@ -166,6 +166,8 @@ name = "pump"
 engine = "engine"
 
 [[wheel_drive]]
+rimpull = 280000
+top_speed = 22.0
 name = "drive"
 engine = "engine"
 axles = ["front_axle", "tandem_front", "tandem_rear"]
