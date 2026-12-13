@@ -1,4 +1,4 @@
--- Hino 500 FM 260 JD animated cab steering wheel (hands rotate 1.25 turns lock-to-lock)
+-- Hino 500 FM 260 JD animated cab steering wheel (smooth +-55 deg lock-to-lock, no arm twist)
 local wheel = machine.part("cab_wheel")
 local ang = 0
 
@@ -6,5 +6,5 @@ function cab(dt, fresh)
     local k = if fresh then 1 else 1 - math.exp(-dt / 0.06)
     local want = machine.joint("steer_joint.yaw")
     ang = ang + (want - ang) * k
-    wheel:turn(ang * 12.5)
+    wheel:turn(math.clamp(ang * 2.5, -55, 55))
 end

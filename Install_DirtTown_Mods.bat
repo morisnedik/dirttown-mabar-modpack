@@ -17,7 +17,7 @@ echo   Mod yang akan dipasang:
 echo     1. Native Mod Runtime 0.7.0 + Core Optimizations 0.5.0
 echo     2. Multiplayer Optimizations 0.2.2 (Co-op netcode ^& 16-player)
 echo     3. Mod Loader 3.0.0 (chainloaded otomatis)
-echo     4. Vehicle Framework 0.2.4 + Terra G240 0.1.1 (dt_mods)
+echo     4. Vehicle Framework 0.2.2 (Terra Companion) + Terra G240 0.1.1 (dt_mods)
 echo     5. CAT 374F XMOR Excavator (Official Format 2 — curved XMOR shell, cab HUD)
 echo     6. Class 8 Crawler Dozer V1.0 x2 (3D CAT badge, 2-axis sticks ^& grade HUD)
 echo     7. Bouteur Combrune 0.6.3 (Official Format 2 Dozer + soundpack)
@@ -181,7 +181,8 @@ echo ====================================================================
 echo   Kontrol in-game:
 echo     - F10 : Spawner (FROM MODS: CAT 374F XMOR, Class 8 Dozer x2,
 echo             Bouteur Combrune, Hino 500; Stock vanilla tetap utuh!)
-echo     - F8  : Menu Native Mods (Core/MP Opts, Vehicle Framework 0.2.4)
+echo     - F8  : Menu Native Mods (Core/MP Opts, Vehicle Framework 0.2.2, Terra G240)
+echo     - Forward Station ^> CUSTOM VEHICLES / SHOP : Spawn Terra G240 Grader
 echo     - F7 / G / L : CAEG Smooth Grading (Smooth / Snap / Anchor)
 echo.
 echo   Catatan mabar:

@@ -90,8 +90,8 @@ parent = "chassis"
 child = "front_steer"
 at = [0.0, 0.56, 2.5425]
 axes = [
-  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -36, max_deg = 36, hz = 8.0, damping = 0.85 },
-  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -3, max_deg = 3 },
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -22, max_deg = 22, hz = 8.0, damping = 0.85 },
+  { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -1.5, max_deg = 1.5 },
 ]
 
 [[ram]]
@@ -119,7 +119,7 @@ radius = 0.54
 width = 0.48
 mass = 140
 suspension_min = 0.04
-suspension_max = 0.24
+suspension_max = 0.14
 suspension_freq = 2.4
 suspension_damping = 0.72
 tyre_freq = 2.6
@@ -133,7 +133,7 @@ name = "front_axle"
 body = "front_steer"
 z = 2.5425
 y = 0.56
-track = 2.06
+track = 1.94
 mount = "tyre"
 
 [[axle]]
@@ -162,7 +162,7 @@ rate = 0.8
 name = "cab"
 body = "chassis"
 part = "cab_seat"
-eye = [-0.64, 2.52, 2.52]
+eye = [-0.64, 2.50, 2.55]
 spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
 fov_deg = 80
 
