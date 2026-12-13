@@ -1,0 +1,66 @@
+# Hino 500 FM 260 JD for the Dirt Town Mod Loader 2.0: real add-ons next to the game's own machines (the game's hook
+# truck, tipper and tractor stay as they are). Built by dirttown-ml2/build_hino.py from the BeamNG Hino Ranger model.
+#   hooklift_hino  6x4 dump truck: the hook-truck class with the arm locked (dump_only), so the body only tips.
+#                  Up / Down (the hook truck's own keys) raise and lower the body; Y locks / unlocks the tailgate.
+#                  Cab: right-hand drive, the steering wheel turns and the rev and speed needles move.
+#   tipper_hino    its dump body, also on its own in the Attachments tab (a spare, or for the game's hook truck).
+#   tractor_hino        Hino 500 FM 280 TH tractor head: pulls every trailer of the tractor's list (Heavy haul's
+#                       lowboy, flatbed, end-dump, tanker, and the Randon trailers). Fifth wheel; hitch with T.
+#   rnbascul            Randon basculante tipping semi-trailer (from the FS22 Randon rodotrem basculante), mining yellow.
+#   rnlowldr            Randon gooseneck low loader (from the FS25 Randon low loader), mining yellow; ramps and load
+#                       straps (L) from Heavy haul's heavy_haul.dll, so install Heavy haul too.
+name = "Hino 500"
+version = "6.0"
+author = "ACER"
+description = "Hino 500 FM 260 JD dump truck (tips, moving steering wheel and needles), Hino 500 FM 280 TH tractor head, Randon tipper and low loader semi-trailers."
+loader = "2.0"
+enabled = true
+needs = ["machines/hooklift_hino.mesh", "machines/tipper_hino.mesh", "machines/tractor_hino.mesh", "machines/rnbascul.mesh", "machines/rnlowldr.mesh"]
+
+[[catalog]]
+name = "hooklift_hino"
+display = "Hino 500 FM 260 JD dump truck"
+class = "hooklift"
+kind = "hino"
+type = "machine"
+price = 210000
+tagline = "Hino 500 FM 260 JD 6x4 dump truck. Up / Down tip the body, Y the tailgate."
+carried = "tipper"
+dump_only = true
+
+[[catalog]]
+name = "tipper_hino"
+display = "Hino FM 260 JD dump body"
+class = "tipper"
+type = "attachment"
+loose_box = true
+box_prefix = "hinobox_"
+price = 32000
+tagline = "The Hino's tall steel dump body with its top-hinged swinging tailgate."
+
+[[catalog]]
+name = "tractor_hino"
+display = "Hino 500 FM 280 TH tractor head"
+class = "tractor"
+kind = "hino"
+type = "machine"
+price = 195000
+tagline = "Hino 500 tractor head, 6x4 on duals, fifth wheel. Pulls the lowboy, flatbed, end-dump, tanker and the Randon trailers."
+
+[[catalog]]
+name = "rnbascul"
+display = "Randon Basculante tipper trailer"
+class = "trailer"
+type = "towed"
+trailer = "rnbascul.toml"
+price = 74000
+tagline = "Randon basculante semi-trailer, 9.5 m tub, front telescopic hoist. Up / Down tip it from the tractor, Y the tailgate."
+
+[[catalog]]
+name = "rnlowldr"
+display = "Randon Low Loader"
+class = "bale_trailer"
+type = "towed"
+trailer = "rnlowldr.toml"
+price = 88000
+tagline = "Randon gooseneck low loader, 2.9 m steel deck, eight wheels an axle, folding rear ramps (PgUp / PgDn). L straps the load."

@@ -1,0 +1,73 @@
+{
+  "schema": 2,
+  "id": "vehicle-framework",
+  "name": "Dirt Town Vehicle Framework",
+  "version": "0.2.4",
+  "summary": "Vehicle Framework 2.0 modular runtime with Jolt Dynamic rigid bodies, 64-part hierarchical DAG kinematics, closed-spline track/chain/conveyor loops, procedural/hydraulic animations, multi-shape collisions, chain/winch hooks, built-in 48 kHz stereo 3D engine & spatial SFX synthesizer (with shared wheeled/tracked undercarriage loops), buy/spawn/paint, 16-player co-op sync, exit-crash fix, and vanilla-safe sidecar persistence. Ready for Quartz QH-400 Helicopter, S70 Skid-Steer, STRATA TX240 Trencher, and Sport Buggy.",
+  "multiplayer": {
+    "scope": "all_players",
+    "note": "Host and all players need this mod to see, collide with, paint, and ride custom framework vehicles in co-op (uses custom sync opcodes 0xF3–0xF8)."
+  },
+  "steam_app_id": "5275590",
+  "steam_build_id": "27184849",
+  "stock_exe_sha256": "7de2c8575898322ab337147cba25dfff372b83295862123b93fe945a0c8ca140",
+  "supported_steam_builds": [
+    "27314317",
+    "27290801",
+    "27267753",
+    "27184849",
+    "27140130"
+  ],
+  "supported_exe_sha256": [
+    "8555122314ab4b2a00a3540532561a20bfd71c6757a611952cdb72a008f2fcbd",
+    "669f09a3627b38e7ca06119b6f39a6220142ea0dd7d417cf2765d531291c73e1",
+    "bde071012dc9fd1dff41ebf5cc85c10862aa9f9600db3478d3d045487915f16f",
+    "7de2c8575898322ab337147cba25dfff372b83295862123b93fe945a0c8ca140",
+    "2c00bcf74f0c00ba3afa26fb5290cf8ffe9e77e64d12885ad0e3b2d5cff731ee"
+  ],
+  "plugin": {
+    "dll": "vehicle_framework.dll",
+    "abi_version": 1,
+    "priority": 35
+  },
+  "assets": [
+    "assets/audio/undercarriage/heavy_tires.wav",
+    "assets/audio/undercarriage/moto_tires.wav",
+    "assets/audio/undercarriage/offroad_tires.wav",
+    "assets/audio/undercarriage/rubber_tracks.wav",
+    "assets/audio/undercarriage/steel_tracks.wav"
+  ],
+  "requires": [],
+  "after": ["engine-sounds"],
+  "recommended": [
+    "multiplayer-optimizations"
+  ],
+  "conflicts": [],
+  "providers": [],
+  "media": {
+    "banner": "media/banner.png",
+    "cover": "media/cover.png",
+    "gallery": [
+      {
+        "path": "media/shot-01.png",
+        "caption": "Modular Vehicle Packs Showcase"
+      },
+      {
+        "path": "media/shot-02.png",
+        "caption": "Zero-Asset Vehicle Framework Runtime Architecture"
+      },
+      {
+        "path": "media/shot-03.png",
+        "caption": "Live TyreU Tyre Deflation Shader"
+      },
+      {
+        "path": "media/shot-04.png",
+        "caption": "Coaxial Hydraulic Kinematics (64-Part DAG)"
+      },
+      {
+        "path": "media/shot-05.png",
+        "caption": "Double-Wishbone & Trailing-Arm Articulation"
+      }
+    ]
+  }
+}

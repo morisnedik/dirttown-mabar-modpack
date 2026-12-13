@@ -1,0 +1,9 @@
+format = 2
+id = "bouteur_combrune"
+name = "Bouteur Combrune"
+author = "Dirt Town Industrial"
+version = 63
+
+[[item]]
+id = "dozer_combrune"
+file = "dozer_combrune.toml"

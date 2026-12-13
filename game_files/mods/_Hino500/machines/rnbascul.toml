@@ -1,0 +1,69 @@
+# Randon basculante (mods/Hino500): the front trailer of Randon's rodotrem basculante (FS22 model), a 9.5 m
+# tipping tub on a black chassis, front telescopic hoist, tandem on dual wheels; mining yellow, no decals or plates.
+# The game's tipping trailer ("trailer") with its own spec; every pivot below is the model's own node.
+# Tip it from the tractor with Down / Up (or O / I). Tailgate: Y in the cab locks / unlocks it (E at the back).
+name = "trailer"
+[frame]
+mass = 7600
+center_of_mass = [0.0, 0.62, -1.55]
+eye = [0.0, 1.218, 3.326]
+reach = 0.35
+reach_y = 0.5
+draw_rate = 0.5
+yaw_max_deg = 75
+pitch_max_deg = 20
+roll_max_deg = 5
+rails_half = [0.57, 0.21, 4.235]
+rails_at = [0.0, 1.14, 0.035]
+drawbar_half = [0.62, 0.085, 0.95]
+drawbar_at = [0.0, 1.303, 3.426]
+jack_half = [0.80, 0.03, 0.12]
+jack_at = [0.0, 0.415, 1.060]
+leg_travel = 0.45
+leg_rate = 0.10
+[wheels]
+radius = 0.535
+width = 0.63
+rim_radius = 0.30
+track = 1.850
+hub_y = 0.540
+axle_z = [-2.119, -3.388]
+mass = 260
+bogie_rate = 0.6
+bogie_max_deg = 10
+brake_torque = 14000
+[bed]
+mass = 2900
+hinge = [0.0, 1.369, -3.885]
+floor_y = 1.576
+top_y = 3.20
+half_width = 1.168
+front_z = 4.222
+rear_z = -4.289
+thickness = 0.06
+tip_max_deg = 45
+tip_rate_deg = 3.0
+tip_torque = 3200000
+sharpness = 0.02
+[tailgate]
+mass = 260
+hinge = [0.0, 3.243, -4.339]
+latch_deg = 2
+open_max_deg = 100
+[ram]
+frame_pin = [0.0, 1.346, 4.073]
+bed_pin = [0.0, 2.962, 4.632]
+stages = 5
+stage_len = 1.710
+[[recovery]]
+side = "front"
+at = [0.0, 1.218, 3.326]
+model = false
+[[recovery]]
+side = "rear"
+at = [0.6, 0.45, -4.27]
+[[recovery]]
+side = "rear"
+at = [-0.6, 0.45, -4.27]
+[mesh]
+file = "rnbascul.mesh"

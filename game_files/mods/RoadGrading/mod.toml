@@ -1,6 +1,0 @@
-name = "Road Grading (Cat 140H)"
-version = "20"
-author = "DirtTown_Mods"
-description = "Cat 140H Motor Grader (official format 2 mod, Road Grading only)."
-loader = "3.0"
-enabled = true

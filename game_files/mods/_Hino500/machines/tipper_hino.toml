@@ -1,0 +1,70 @@
+# Hino 500 dump body (mods/Hino500): the hook-truck box the Hino carries.
+mass = 2800
+bar = [0.0, 1.65, 2.968]
+friction = 0.3
+boxes = [
+  # Floor: visual steel floor top Y=0.454; collision floor top Y=0.50; ends at Z=-2.62 (clear of tailgate Z=-2.648..-2.708!)
+  { center = [0.0, 0.38, -0.04], half = [1.28, 0.12, 2.58] },
+  # Left & Right taller walls: inner face +/-1.14, outer +/-1.34, ends at Z=-2.62 (clear of tailgate!)
+  { center = [1.24, 1.34, -0.04], half = [0.10, 0.90, 2.58] },
+  { center = [-1.24, 1.34, -0.04], half = [0.10, 0.90, 2.58] },
+  # Front bulkhead: visual inner Z=2.57 -> collision inner face at Z=2.48!
+  { center = [0.0, 1.36, 2.57], half = [1.32, 0.92, 0.09] },
+  # Subframe rails & hooklift A-frame grab bar
+  { center = [0.61, 0.09, 0.0], half = [0.08, 0.09, 2.55] },
+  { center = [-0.61, 0.09, 0.0], half = [0.08, 0.09, 2.55] },
+  { center = [0.0, 1.65, 2.968], half = [0.15, 0.035, 0.035] },
+  { center = [0.62, 0.56, 2.725], half = [0.08, 0.5, 0.125] },
+  { center = [-0.62, 0.56, 2.725], half = [0.08, 0.5, 0.125] },
+  { center = [0.4175, 1.4, 2.725], half = [0.069, 0.404, 0.125], rot = [0.0, 0.0, 0.2592, 0.9658] },
+  { center = [-0.4175, 1.4, 2.725], half = [0.069, 0.404, 0.125], rot = [0.0, 0.0, -0.2592, 0.9658] },
+  { center = [0.0, 0.36, 2.705], half = [0.54, 0.06, 0.105] },
+  { center = [0.0, 0.99, 2.705], half = [0.54, 0.07, 0.105] },
+  { center = [0.61, 0.12, -2.35], half = [0.23, 0.12, 0.12], roller = true },
+  { center = [-0.61, 0.12, -2.35], half = [0.23, 0.12, 0.12], roller = true },
+]
+[load]
+half_width = 1.12
+floor_y = 0.50
+top_y = 2.15
+front_z = 2.46
+rear_z = -2.63
+[tailgate]
+hinge = [0.0, 2.243, -2.678]
+mass = 300
+thickness = 0.06
+sharpness = 0.15
+open_deg = 2
+chain_deg = [100]
+chain = 0
+lip_hinge = [0.0, 0.40, -2.77]
+lip_box = { center = [0.0, 0.22, -0.026], half = [1.10, 0.16, 0.065] }
+lip_down_deg = -95
+lip_mass = 60
+lip_rate_deg = 80
+lip_torque = 4000
+chain_post = [1.10, 2.243, -2.678]
+chain_gate = [1.10, 2.243, -2.678]
+link_pitch = 0.07
+[[recovery]]
+side = "front"
+at = [1.30, 1.55, 2.4]
+face = [0.0, 1.0, 0.0]
+model = false
+[[recovery]]
+side = "front"
+at = [-1.30, 1.55, 2.4]
+face = [0.0, 1.0, 0.0]
+model = false
+[[recovery]]
+side = "rear"
+at = [1.30, 1.27, -2.45]
+face = [0.0, 1.0, 0.0]
+model = false
+[[recovery]]
+side = "rear"
+at = [-1.30, 1.27, -2.45]
+face = [0.0, 1.0, 0.0]
+model = false
+[mesh]
+file = "tipper_hino.mesh"

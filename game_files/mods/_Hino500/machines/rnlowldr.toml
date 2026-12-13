@@ -1,0 +1,62 @@
+# Randon low loader (mods/Hino500): Randon's gooseneck low loader (FS25 model), 2-axle rear bogie with eight
+# wheels an axle, steel-plated deck, folding rear ramps; mining yellow, no decals, plates or oversize boards.
+# Heavy haul lowboy spec (bale_trailer): heavy_haul.dll folds the ramps (PgUp / PgDn from the cab, E at the back)
+# and straps the load (L). Against loads tipping: a 2.9 m wide flat deck, the gooseneck wall in front, the trailer
+# held level with the tractor (roll 8 deg) and a low, heavy frame. Strap the load with L before you drive.
+name = "bale_trailer"
+[frame]
+mass = 9500
+center_of_mass = [0.0, 0.62, -1.0]
+eye = [0.0, 1.263, 7.978]
+reach = 0.35
+reach_y = 0.5
+draw_rate = 0.5
+yaw_max_deg = 75
+pitch_max_deg = 20
+roll_max_deg = 8
+rails_half = [1.45, 0.10, 4.70]
+rails_at = [0.0, 0.772, 0.65]
+drawbar_half = [0.62, 0.09, 0.60]
+drawbar_at = [0.0, 1.353, 7.978]
+jack_half = [1.30, 0.03, 0.20]
+jack_at = [0.0, 0.420, 4.483]
+leg_travel = 0.45
+leg_rate = 0.10
+rack_half = [1.27, 0.420, 0.06]
+rack_at = [0.0, 1.292, 4.75]
+load_boxes = [
+  { center = [0.0, 0.792, -1.60], half = [1.45, 0.08, 2.00] },
+  { center = [0.0, 0.792, 2.50], half = [1.45, 0.08, 2.10] },
+  { center = [0.0, 1.225, -5.55], half = [1.45, 0.08, 1.05] },
+  { center = [0.0, 0.999, -4.00], half = [1.45, 0.08, 0.50], rot = [0.2419, 0.0, 0.0, 0.9703] },
+  { center = [0.0, 1.052, -6.90], half = [1.45, 0.08, 0.45], rot = [-0.1968, 0.0, 0.0, 0.9804] },
+  { center = [0.0, 0.4815, -8.5642], half = [1.45, 0.06, 1.3482], rot = [-0.1635, 0.0, 0.0, 0.9865] },
+  { center = [0.0, 1.622, 7.209], half = [1.27, 0.09, 1.00] },
+]
+[body]
+color = [0.94, 0.69, 0.0]
+trim = [0.12, 0.13, 0.14]
+[wheels]
+radius = 0.535
+width = 0.63
+rim_radius = 0.30
+track = 1.884
+hub_y = 0.535
+axle_z = [-4.928, -6.28]
+mass = 300
+bogie_rate = 0.6
+bogie_max_deg = 10
+brake_torque = 18000
+color = [0.14, 0.14, 0.15]
+[[recovery]]
+side = "front"
+at = [0.0, 1.263, 7.978]
+model = false
+[[recovery]]
+side = "rear"
+at = [0.6, 0.75, -7.25]
+[[recovery]]
+side = "rear"
+at = [-0.6, 0.75, -7.25]
+[mesh]
+file = "rnlowldr.mesh"

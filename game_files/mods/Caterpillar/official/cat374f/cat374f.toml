@@ -16,9 +16,9 @@ part = "base"
 origin = [0.0, 0.0, 0.0]
 mass = 32000.0
 shape = [
-  { box = [1.05, 0.30, 2.55], at = [0.0, 0.80, 0.0], ground = false },
-  { box = [0.44, 0.25, 2.50], at = [1.45, 0.60, 0.0], ground = false },
-  { box = [0.44, 0.25, 2.50], at = [-1.45, 0.60, 0.0], ground = false },
+  { box = [1.05, 0.35, 2.55], at = [0.0, 0.95, 0.0], ground = true, grains = true },
+  { box = [0.44, 0.28, 2.50], at = [1.45, 0.88, 0.0], ground = true, grains = true },
+  { box = [0.44, 0.28, 2.50], at = [-1.45, 0.88, 0.0], ground = true, grains = true },
 ]
 friction = 0.05
 center_of_mass = [0.0, 0.40, -0.10]
@@ -30,9 +30,9 @@ part = "house"
 origin = [0.0000, 1.2828, 0.0000]
 mass = 24000.0
 shape = [
-  { box = [1.85, 0.95, 2.60], at = [0.0, 2.45, -1.10], ground = false },
-  { box = [0.55, 0.95, 0.90], at = [1.20, 2.60, 1.05], ground = false },
-  { box = [1.75, 0.95, 0.45], at = [0.0, 2.45, -3.50], ground = false },
+  { box = [1.90, 1.15, 2.55], at = [0.0, 2.75, -1.15], ground = true, grains = true },
+  { box = [0.60, 1.30, 1.05], at = [1.20, 2.95, 1.15], ground = true, grains = true },
+  { box = [1.80, 1.05, 0.50], at = [0.0, 2.65, -3.45], ground = true, grains = true },
 ]
 friction = 0.05
 center_of_mass = [0.0, 2.35, -2.10]
@@ -43,9 +43,9 @@ part = "boom"
 origin = [-0.0200, 2.5695, 0.4573]
 mass = 2800.0
 shape = [
-  { box = [0.48, 0.70, 1.30], at = [-0.0200, 3.2195, 1.7573], ground = true },
-  { box = [0.45, 0.80, 1.50], at = [-0.0200, 3.7695, 4.2573], ground = true },
-  { box = [0.45, 0.65, 1.40], at = [-0.0200, 3.0695, 6.8573], ground = true },
+  { box = [0.48, 0.70, 1.30], at = [-0.0200, 3.2195, 1.7573], ground = true, grains = true },
+  { box = [0.45, 0.80, 1.50], at = [-0.0200, 3.7695, 4.2573], ground = true, grains = true },
+  { box = [0.45, 0.65, 1.40], at = [-0.0200, 3.0695, 6.8573], ground = true, grains = true },
 ]
 
 [[body]]
@@ -54,8 +54,8 @@ part = "stick"
 origin = [-0.0200, 2.5695, 8.2893]
 mass = 1750.0
 shape = [
-  { box = [0.35, 0.50, 1.10], at = [-0.0200, 2.8695, 9.1893], ground = true },
-  { box = [0.32, 0.42, 1.10], at = [-0.0200, 2.7695, 10.9893], ground = true },
+  { box = [0.35, 0.50, 1.10], at = [-0.0200, 2.8695, 9.1893], ground = true, grains = true },
+  { box = [0.32, 0.42, 1.10], at = [-0.0200, 2.7695, 10.9893], ground = true, grains = true },
 ]
 
 [[body]]
@@ -63,8 +63,19 @@ name = "bucket"
 part = "coupler"
 origin = [-0.0200, 2.5695, 11.9014]
 mass = 1550.0
-shape = [{ box = [0.25, 0.20, 0.28], at = [-0.0200, 2.5695, 12.1514], ground = true }, { box = [0.7202, 0.04, 0.9913], at = [-0.0200, 3.4944, 13.3222], rot_deg = [-22.0, 0.0, 0.0], grains = true }, { box = [0.7202, 0.5642, 0.04], at = [-0.0200, 2.7422, 12.3309], rot_deg = [18.0, 0.0, 0.0], grains = true }, { box = [0.04, 0.6394, 0.8426], at = [0.6602, 2.7422, 13.3222], grains = true }, { box = [0.04, 0.6394, 0.8426], at = [-0.7003, 2.7422, 13.3222], grains = true }]
-cut = { sharpness = 0.025, face = { width = 1.4405, height = 1.05, thickness = 0.05, at = [-0.0200, 2.0104, 14.3635] } }
+shape = [
+  { box = [0.28, 0.24, 0.34], at = [-0.0200, 2.7500, 12.1500], ground = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 2.4800, 12.3800], rot_deg = [-59.04, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 2.7800, 12.5600], rot_deg = [-50.30, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 3.0100, 12.8200], rot_deg = [-25.82, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 3.0800, 13.1800], rot_deg = [5.40, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 2.9400, 13.5600], rot_deg = [32.01, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 2.6300, 13.9000], rot_deg = [47.64, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7002, 0.0450, 0.2600], at = [-0.0200, 2.2600, 14.1800], rot_deg = [52.88, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.0400, 0.4800, 0.8000], at = [0.6602, 2.5400, 13.3500], ground = true, grains = true },
+  { box = [0.0400, 0.4800, 0.8000], at = [-0.7003, 2.5400, 13.3500], ground = true, grains = true }
+]
+cut = { sharpness = 0.025, face = { width = 1.4400, height = 0.6500, thickness = 0.0600, at = [-0.0200, 2.1500, 14.3200] } }
 
 [[body]]
 name = "rocker"
@@ -296,7 +307,7 @@ name = "seat"
 body = "house"
 part = "cab_seat_sprung"
 spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
-eye = [1.2355, 3.4809, 1.2914]
+eye = [1.2355, 3.0200, 1.3200]
 fov_deg = 80
 
 [[engine]]
@@ -462,7 +473,7 @@ name = "cab_hud"
 hold = "hold"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
-from_needle = [0.0306, 0.0445, 0.0558]
+from_needle = [0.0030, 0.0026, -0.0045]
 half = [0.0901, 0.0595]
 rev = "engine.rpm"
 rev_full = 2200

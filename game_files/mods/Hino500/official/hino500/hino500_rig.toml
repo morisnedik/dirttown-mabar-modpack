@@ -22,3 +22,19 @@ wheel = 4
 [[road_wheel]]
 part = "wheel_rl"
 wheel = 5
+
+[[cylinder]]
+base = "tip_ram_l_base"
+end = "tip_ram_l_end"
+barrel = "tip_ram_l_barrel"
+shaft = "tip_ram_l_rod"
+barrel_length_m = 1.45
+pin_axis = [1.0, 0.0, 0.0]
+
+[[cylinder]]
+base = "tip_ram_r_base"
+end = "tip_ram_r_end"
+barrel = "tip_ram_r_barrel"
+shaft = "tip_ram_r_rod"
+barrel_length_m = 1.45
+pin_axis = [1.0, 0.0, 0.0]

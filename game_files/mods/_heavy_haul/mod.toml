@@ -1,0 +1,51 @@
+# Heavy haul (logic only): heavy_haul.dll folds low-loader ramps (PgUp/PgDn), works tipper beds and tailgates,
+# and straps loads down (L). Its own American long-hood tractor and trailers were removed from the catalog;
+# the dll now serves the Hino500 mod's Randon Low Loader and Randon Basculante. Keys: mod_configs\heavy_haul.ini.
+# Original assets kept in dirttown-ml2/backup_heavy_haul_assets.
+name = "Heavy haul"
+version = "2.0"
+loader = "2.0"
+description = "Trailer logic: folding low-loader ramps, tipper bed and tailgate, load straps (L)."
+enabled = true
+needs = ["heavy_haul.dll"]
+events = ["tick", "trailer_item", "trailer_mask", "physics_step", "machine_panel"]
+
+[[setting]]
+name = "lowboy ramps up"
+default = "PageUp"
+help = "Folds up the ramps of the nearest lowboy (within 15 m, on foot or from the cab)."
+
+[[setting]]
+name = "lowboy ramps down"
+default = "PageDown"
+help = "Lets the nearest lowboy's ramps down."
+
+[[setting]]
+name = "raise dump bed"
+default = "Up or O"
+help = "In the cab of a tractor pulling a dump trailer: hold to raise the bed."
+
+[[setting]]
+name = "lower dump bed"
+default = "Down or I"
+help = "In the cab: hold to lower the bed."
+
+[[setting]]
+name = "tailgate lock"
+default = "Y"
+help = "In the cab: locks or unlocks the end dump's tailgate."
+
+[[setting]]
+name = "use control"
+default = "E"
+help = "On foot at a trailer's controls: the first button (hoist up, tailgate lock, lowboy ramps)."
+
+[[setting]]
+name = "second control"
+default = "R"
+help = "On foot at a trailer's controls: the second button (hoist down, tailgate chains)."
+
+[[setting]]
+name = "load straps"
+default = "L"
+help = "On foot beside a trailer deck: straps the load down, or undoes the straps."

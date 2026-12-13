@@ -1,0 +1,110 @@
+# Hino 500 tractor head (mods/Hino500): variant "hino" of the tractor class, the class that tows trailers.
+# Cab and interior of the Hino 500, on the model's own TH (tractor head) chassis: tractor frame, walking-beam tandem,
+# mudguards, fifth-wheel stand (kingpin at mesh z -1.3), the fm_280_th front bumper.
+# Body coordinates = mesh + mesh_offset. Physics: one rear wheel per side at the tandem's centre; the loader turns the
+# four drawn tandem wheels with it. Pulls every trailer of the tractor's list (the Heavy haul trailers, the Randon trailers).
+[body]
+mass = 8200
+chassis_half = [0.50, 0.30, 3.30]
+mesh_offset = [0.0, -0.86, 0.0]
+cab_half = [1.10, 0.92, 1.15]
+cab_offset = [0.0, 1.380, 2.785]
+bonnet_half = [0.95, 0.30, 0.30]
+bonnet_offset = [0.0, 0.250, 3.55]
+cab_seat = [-0.64, 1.560, 2.585]          # the driver's eye: mesh (-0.64, 2.42, 2.585) + mesh_offset (right-hand drive)
+center_of_mass = [0.0, -0.12, 0.95]
+color = [0.65, 0.88, 0.07]
+trim = [0.15, 0.16, 0.18]
+[wheels]
+front_axle_z = 2.543
+rear_axle_z = -1.2575
+axle_y = -0.320
+hub_y = -0.320
+track = 2.06
+radius = 0.54
+width = 0.63
+mass = 250
+front_track = 2.06
+front_radius = 0.54
+front_width = 0.315
+front_rim_radius = 0.30
+front_hub_y = -0.320
+roll_max_deg = 8
+roll_rate = 2.0
+roll_friction = 0.05
+mount = "tyre"
+tyre_freq = 2.6
+tyre_damping = 0.6
+rim_radius = 0.30
+friction = 1.15
+wear = 3
+tyre_pressure = 220
+shear_gain = 5
+color = [0.13, 0.13, 0.14]
+[drive]
+engine_torque = 1700
+engine_min_rpm = 600
+engine_max_rpm = 2100
+start_s = 1.4
+flood_center = [0.0, 0.740, 3.3]
+flood_half = [0.35, 0.075, 0.4]
+gear_ratios = [6.0, 4.3, 3.1, 2.2, 1.6, 1.15, 0.85]
+reverse_ratios = [-6.0]
+differential_ratio = 6.6
+four_wheel_drive = true
+limited_slip = 2.0
+steer_max_deg = 38
+steer_rate = 0.9
+brake_torque = 17000
+max_speed = 22
+torque_curve = [0.85, 1.0, 0.8]
+torque_peak_at = 0.45
+shift_up_frac = 0.9
+shift_down_idle = 1.5
+engine_inertia = 1.4
+ranges = [0.4, 1.0]
+range_start = 1
+range_box = true
+[soil]
+rolling_resistance = 0.02
+compact_depth = 0.4
+[trailer]
+hitch = [0.0, 0.660, -1.3]
+[implements]
+ask_reach = 0.0
+keep_reach = 0.0
+[[recovery]]
+side = "front"
+at = [0.5, -0.110, 3.95]
+model = false
+[[recovery]]
+side = "front"
+at = [-0.5, -0.110, 3.95]
+model = false
+[[recovery]]
+side = "rear"
+at = [0.55, 0.090, -2.75]
+model = false
+[[recovery]]
+side = "rear"
+at = [-0.55, 0.090, -2.75]
+model = false
+[wipers]
+sweep_deg = 100
+period_s = 1.3
+[mesh]
+file = "tractor_hino.mesh"
+[[lamp]]
+at = [0.88, -0.020, 4.02]
+aim = [0.0, -0.22, 1.0]
+[[lamp]]
+at = [-0.88, -0.020, 4.02]
+aim = [0.0, -0.22, 1.0]
+[[lamp]]
+kind = "tail"
+at = [0.85, 0.250, -2.56]
+aim = [0.0, -0.15, -1.0]
+[[lamp]]
+kind = "tail"
+at = [-0.85, 0.250, -2.56]
+aim = [0.0, -0.15, -1.0]

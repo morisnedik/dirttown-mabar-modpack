@@ -1,0 +1,401 @@
+# Bouteur Combrune au format 2 du jeu (Dirt Town 0.2.0). Généré par mods/bulldozer_as/format2.py.
+
+name = "Bouteur Combrune"
+
+[scripts]
+step = "bouteur_pilotage.luau"
+render = "bouteur_son.luau"
+cab = "bouteur_cabine.luau"
+
+[tune]
+gain_cote = { value = 10.0, min = 0.0, max = 50.0 }
+lacher = { value = 0.1, min = 0.0, max = 0.5 }
+flottement_butee_deg = { value = 1.0, min = 0.0, max = 5.0 }
+lever_deg = { value = 18.0, min = 0.0, max = 22.0 }
+lever_s = { value = 0.08, min = 0.01, max = 0.5 }
+pedal_deg = { value = 14.0, min = 0.0, max = 14.0 }
+gauge_s = { value = 0.15, min = 0.01, max = 1.0 }
+rev_full = { value = 2500.0, min = 1000.0, max = 4000.0 }
+gauge_sweep_deg = { value = 270.0, min = 90.0, max = 270.0 }
+
+[model]
+file = "dozer_combrune.mesh"
+rig = "dozer_combrune_rig.toml"
+axes = ["forward", "left", "up"]
+offset = [0.0, -1.0976, 0.0]
+inside = ["cab_blade", "cab_console", "cab_dash", "cab_fittings", "cab_gaskets", "cab_headliner", "cab_key", "cab_needle", "cab_overhead", "cab_pedal", "cab_pillar", "cab_seat", "cab_storage", "cab_tiller"]
+lit = ["cab_needle"]
+see = true
+color = [0.96, 0.66, 0.0]
+trim = [0.05, 0.05, 0.05]
+station_color = [0.16, 0.16, 0.17]
+
+[[body]]
+name = "hull"
+part = "d5_body"
+mass = 18850
+center_of_mass = [0.0, -0.504, 0.0]
+inertia_box = [1.064, 0.56, 2.0983]
+friction = 0.6
+damping = { linear = 0.05, angular = 0.3 }
+hull = true
+shape = [{ box = [0.6944, 0.4696, 2.2288], at = [0.0, -0.1128, 0.0336], grains = true }, { box = [0.4519, 0.384, 2.0746], at = [1.4521, -0.3104, -0.0002], grains = true }, { box = [0.4519, 0.384, 2.0746], at = [-1.4521, -0.3104, -0.0002], grains = true }, { box = [0.7616, 1.0808, 0.9464], at = [0.0, 0.7, 1.2712], grains = true }, { box = [1.008, 0.6462, 1.0752], at = [0.0, 1.8446, -0.6496], grains = true }, { box = [1.3787, 0.3584, 1.1547], at = [0.0, 1.1312, -1.2443], grains = true }, { box = [0.3136, 0.2072, 0.9968], at = [1.0528, 0.8064, -0.6608], grains = true }, { box = [0.3136, 0.2072, 0.9968], at = [-1.0528, 0.8064, -0.6608], grains = true }, { box = [0.896, 0.4256, 0.66], at = [0.0, 0.112, -1.2872], grains = true }, { box = [0.7459, 0.6328, 1.3216], at = [0.0, 0.2408, -0.9296], grains = true }, { box = [0.6272, 0.672, 0.1232], at = [0.0, 0.1568, -2.2915], grains = true }, { box = [0.1613, 0.0269, 0.2402], at = [0.0, -0.383, -2.4993], grains = true }, { box = [0.1613, 0.0269, 0.2402], at = [0.0, -0.1098, -2.4993], grains = true }, { box = [0.2352, 0.3752, 0.252], at = [0.6944, 0.0056, -2.4248], grains = true }, { box = [0.2352, 0.3752, 0.252], at = [-0.6944, 0.0056, -2.4248], grains = true }]
+
+[[body]]
+name = "push_frame"
+origin = [0.0, -0.56, 1.4224]
+part = "d5_frame"
+mass = 2000
+center_of_mass = [0.0, -0.56, 1.4224]
+inertia = "shapes"
+friction = 0.6
+sleeps = false
+solver = { velocity_steps = 40, position_steps = 8 }
+shape = [{ box = [0.1579, 0.2548, 1.8648], at = [2.025, -0.6412, 1.4056], ground = false, grains = true }, { box = [0.1579, 0.2548, 1.8648], at = [-2.025, -0.6412, 1.4056], ground = false, grains = true }, { box = [2.016, 0.191, 0.1523], at = [0.0, -0.6782, 2.7664], ground = false, grains = true }]
+
+[[body]]
+name = "blade"
+origin = [0.0, -0.7616, 3.136]
+part = "d5_blade"
+mass = 2650
+inertia = "shapes"
+cut = { sharpness = 0.02, face = { width = 5.2002, height = 1.6576, thickness = 0.112, at = [0.0, -0.7616, 3.136] } }
+shape = [{ profile = [[-0.336, 0.6474], [-0.0045, 0.2979], [0.327, 0.1523], [0.6586, 0.1747], [0.9901, 0.3662], [1.3216, 0.7414]], width = 5.2002, thickness = 0.112, at = [0.0, -0.7616, 3.136], grains = true }]
+
+[[joint]]
+name = "lift"
+kind = "hinge"
+parent = "hull"
+child = "push_frame"
+at = [0.0, -0.56, -0.2912]
+axis = [-1.0, 0.0, 0.0]
+min_deg = -10
+max_deg = 18
+
+[[joint]]
+name = "blade_mount"
+kind = "gimbal"
+parent = "push_frame"
+child = "blade"
+at = [0.0, -0.7616, 3.136]
+axes = [{ name = "level", axis = [1.0, 0.0, 0.0], set = true, reads = "lift" }, { name = "tilt", axis = [0.0, 0.0, -1.0], min_deg = -8.5, max_deg = 8.5 }, { name = "pitch", axis = [-1.0, 0.0, 0.0], min_deg = -6, max_deg = 6 }]
+
+[[ram]]
+name = "lift_ram"
+joint = "lift"
+pump = "pump"
+ask = "blade_lift.value"
+rate_deg = 28.64789
+force = 210000
+lever = 3.4272
+inertia = 39064.3
+float_relief = 5000
+
+[[ram]]
+name = "tilt_ram"
+joint = "blade_mount.tilt"
+pump = "pump"
+ask = "blade_tilt.value"
+rate_deg = 22.918312
+force = 140000
+lever = 1.904
+inertia = 6578.6
+
+[[ram]]
+name = "pitch_ram"
+joint = "blade_mount.pitch"
+pump = "pump"
+ask = "blade_pitch.value"
+rate_deg = 28.64789
+force = 164000
+lever = 0.896
+inertia = 2427.1
+
+[[track_pair]]
+name = "tracks"
+x = 1.2802
+axle_y = -0.6496
+stations = 8
+spacing = 0.5195
+radius = 0.448
+width = 1.0248
+seat = 0.002
+friction = 1
+keyed = 1
+shear_gain = 1
+wear = 3
+flat_length = 0.5195
+longitudinal_friction = 2.25
+lateral_friction = 1
+rolling_resistance = 0.05
+compact_depth = 0.6
+
+[[engine]]
+name = "engine"
+seat = "cab"
+start_s = 0.83
+idle_rpm = 800
+rated_rpm = 2200
+power = 180000
+governor = { range = "range.position", range_rpm = [1300, 1800, 1800], load_rpm = 500, demand = "drive.push", demand_free = 0.3, demand_full = 0.75 }
+
+[[pump]]
+name = "pump"
+engine = "engine"
+
+[[hydrostatic_drive]]
+name = "drive"
+engine = "engine"
+tracks = "tracks"
+left = "travel.left"
+right = "travel.right"
+brake = "brake.value"
+range = { share = "range.value" }
+rimpull = 468000
+top_speed = 2.6
+stroke_s = 0.52
+brake_rise_s = 0.1
+pivot_speed = 0.57
+turn_speed = 0.34
+load_sense = 1
+
+[[seat]]
+name = "cab"
+body = "hull"
+eye = [0.0, 1.9564, -0.862]
+spring = { hz = 1.6, damping = 0.8, travel = 0.012 }
+part = "cab_seat_sprung"
+fov_deg = 80
+chase_focus = { body = "blade", at = [0.0, -0.7616, 3.136], up = 1.0 }
+float = "float"
+
+[[control]]
+name = "throttle"
+label = "Throttle"
+kind = "axis"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "-LS y"
+stick = "-left y"
+
+[[control]]
+name = "steer"
+label = "Steer"
+kind = "axis"
+ends = ["left", "right"]
+key = "D / A"
+pad = "LS x"
+stick = "left x"
+
+[[control]]
+name = "brake"
+label = "Brake"
+kind = "hold"
+key = "Space"
+pad = "d-pad left"
+stick = "left button 2"
+
+[[control]]
+name = "range"
+kind = "select"
+positions = [0.4, 0.7, 1]
+start = 2
+
+[[control]]
+name = "blade_lift"
+label = "Blade lift"
+kind = "axis"
+ends = ["lower", "raise"]
+key = "Down / Up"
+pad = "LB + RS y"
+stick = "right y"
+
+[[control]]
+name = "blade_tilt"
+label = "Blade tilt"
+kind = "axis"
+ends = ["tilt right", "tilt left"]
+key = "Left / Right"
+pad = "LB + -RS x"
+stick = "-right x"
+
+[[control]]
+name = "blade_pitch"
+label = "Blade pitch"
+kind = "axis"
+ends = ["pitch forward", "pitch back"]
+key = "Z / X"
+pad = "d-pad down / d-pad up"
+stick = "right hat up / right hat down"
+
+[[control]]
+name = "attach"
+label = "Attachment"
+kind = "press"
+key = "T"
+
+[[control]]
+name = "float"
+label = "Float"
+kind = "toggle"
+key = "N"
+pad = "B"
+stick = "right button 4"
+
+[[filter]]
+name = "travel"
+throttle = "throttle.value"
+steer = "steer.value"
+
+[[grade_hold]]
+name = "hold"
+body = "hull"
+edge = { body = "blade", across = [1.0, 0.0, 0.0], width = 5.2002 }
+engine = "engine"
+tilt_lock = true
+releases = "float"
+step = 0.02
+offset_max = 3
+
+[[hitch]]
+name = "hitch"
+body = "hull"
+at = [0.0, -0.2464, -2.5984]
+ask_reach = 4
+keep_reach = 8
+couple = "attach.value"
+brake = "drive.brake"
+
+[[recovery]]
+body = "blade"
+side = "front"
+at = [2.5777, 0.1344, 3.3264]
+through = [1, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "blade"
+side = "front"
+at = [-2.5777, 0.1344, 3.3264]
+through = [1, 0.0, 0.0]
+drawn = false
+
+[[recovery]]
+body = "hull"
+side = "rear"
+at = [0.0, -0.2464, -2.5984]
+through = [0.0, 1, 0.0]
+drawn = false
+
+[wipers]
+sweep_deg = 93
+period_s = 1.3
+
+[warning_light]
+part = "gyrophare_optique"
+at = [0, 0, 0]
+
+[[lamp]]
+part = "d5_body_geo"
+at = [2.2607, 0.5488, 2.324]
+aim = [1, 0.0, -0.4]
+
+[[lamp]]
+part = "d5_body_geo"
+at = [2.2607, -0.5488, 2.324]
+aim = [1, 0.0, -0.4]
+
+[[lamp]]
+kind = "backup"
+part = "ext_rear_work_light_left"
+at = [-1.7455, 0.8176, 3.5224]
+aim = [-1, 0.0, -0.4]
+
+[[lamp]]
+kind = "backup"
+part = "ext_rear_work_light_right"
+at = [-1.7455, -0.8176, 3.5224]
+aim = [-1, 0.0, -0.4]
+
+[[lamp]]
+kind = "tail"
+part = "ext_taillight_left"
+at = [-2.4013, 0.9632, 2.268]
+aim = [-1, 0.0, -0.15]
+
+[[lamp]]
+kind = "tail"
+part = "ext_taillight_right"
+at = [-2.4013, -0.9632, 2.268]
+aim = [-1, 0.0, -0.15]
+
+[[key_fob]]
+part = "cab_key_fob"
+length = 0.045
+damping = 0.8
+max_deg = 12
+
+[[driver]]
+seat = "cab"
+clip = "Drive_Dozer"
+on = "cab_seat_sprung"
+hands = [{ part = "cab_tiller", mark = "grip" }, { part = "cab_blade_stick", mark = "grip" }]
+feet = [{ part = "cab_pedal_decel", mark = "pad" }, { part = "cab_pedal_brake", mark = "pad" }]
+
+[[screen]]
+name = "grade_screen"
+anchor = "cab_dash"
+needle = "cab_needle_rev"
+from_needle = [-0.12, 0.25, 0.025]
+half = [0.25, 0.164]
+hold = "hold"
+rev = "engine.rpm"
+rev_full = 2500
+gauge_s = 0.15
+
+[[light_bar]]
+screen = "grade_screen"
+hold = "hold"
+end = "left"
+at = [-0.273, 0.0, 0.0]
+turn_deg = 0
+height = 0.328
+width = 0.03
+step = 0.05
+
+[[light_bar]]
+screen = "grade_screen"
+hold = "hold"
+end = "right"
+at = [0.273, 0.0, 0.0]
+turn_deg = 0
+height = 0.328
+width = 0.03
+step = 0.05
+
+[[engine_voice]]
+name = "engine_voice"
+engine = "engine"
+gain = 0.25
+load_lift = 0.5
+cylinders = 6
+strokes = 4
+ignition = "compression"
+firing_order = [1, 5, 3, 6, 2, 4]
+runners_m = [0.8, 0.6, 0.4, 0.38, 0.58, 0.78]
+pipe_m = 1.3
+muffler_m = 0.65
+muffler_area = 6.0
+stack_m = 1.0
+packing_hz = 1200
+outlet_hz = 1250
+knock = 1.0
+block_modes_hz = [540, 950, 1550, 2350, 3550]
+valves = 1.0
+turbo = 1.0
+spool_s = 0.9
+fan = 1.1
+wander = 0.012
+samples = [{ file = "d10_ralenti.wav", rpm = 584, at_rpm = 800 }, { file = "d10_mi_regime.wav", rpm = 1237, at_rpm = 1300 }, { file = "d10_pleine_charge.wav", rpm = 1860, at_rpm = 1800 }]
+sample_gain = 1.0
+sample_load_db = 3.0
