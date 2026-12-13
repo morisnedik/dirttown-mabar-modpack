@@ -55,6 +55,7 @@ shape = [
 
 [[body]]
 name = "front_steer"
+part = "front_axle_beam"
 origin = [0.0, 0.56, 2.5425]
 mass = 900
 center_of_mass = [0.0, 0.56, 2.5425]
@@ -90,7 +91,7 @@ parent = "chassis"
 child = "front_steer"
 at = [0.0, 0.56, 2.5425]
 axes = [
-  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -22, max_deg = 22, hz = 8.0, damping = 0.85 },
+  { name = "yaw", axis = [0.0, 1.0, 0.0], min_deg = -30, max_deg = 30, hz = 10.0, damping = 0.90 },
   { name = "roll", axis = [0.0, 0.0, 1.0], min_deg = -1.5, max_deg = 1.5 },
 ]
 
@@ -133,7 +134,7 @@ name = "front_axle"
 body = "front_steer"
 z = 2.5425
 y = 0.56
-track = 1.94
+track = 1.98
 mount = "tyre"
 
 [[axle]]
@@ -162,7 +163,7 @@ rate = 0.8
 name = "cab"
 body = "chassis"
 part = "cab_seat"
-eye = [-0.64, 2.50, 2.55]
+eye = [-0.64, 2.46, 2.55]
 spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
 fov_deg = 80
 
@@ -190,9 +191,9 @@ name = "steering"
 joint = "steer_joint.yaw"
 engine = "engine"
 ask = "steer.value"
-rate_deg = 65.0
-torque = 200000
-held = true
+rate_deg = 75.0
+torque = 320000
+held = false
 
 [[wheel_drive]]
 rimpull = 320000
@@ -219,7 +220,7 @@ name = "steer"
 label = "Steer"
 kind = "axis"
 ends = ["right", "left"]
-key = "D / A"
+key = "A / D"
 pad = "LS x"
 
 [[control]]

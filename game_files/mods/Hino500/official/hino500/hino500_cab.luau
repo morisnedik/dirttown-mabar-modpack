@@ -6,5 +6,5 @@ function cab(dt, fresh)
     local k = if fresh then 1 else 1 - math.exp(-dt / 0.06)
     local want = machine.joint("steer_joint.yaw")
     ang = ang + (want - ang) * k
-    wheel:turn(math.clamp(ang * 2.5, -55, 55))
+    wheel:turn(math.clamp(ang * 2.2, -55, 55))
 end

@@ -64,21 +64,19 @@ part = "coupler"
 origin = [-0.0200, 2.5695, 11.9014]
 mass = 1550.0
 shape = [
-  { box = [0.30, 0.28, 0.36], at = [-0.0200, 2.7800, 12.2200], ground = true, grains = true },
-  { box = [0.7052, 0.4400, 0.0700], at = [-0.0200, 2.6800, 12.3600], rot_deg = [14.0, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.1400, 12.6600], rot_deg = [-128.16, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.4200, 12.4400], rot_deg = [-113.43, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.7400, 12.4000], rot_deg = [-78.87, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 3.0300, 12.5600], rot_deg = [-35.43, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 3.1100, 12.9200], rot_deg = [-3.09, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 3.0700, 13.3000], rot_deg = [15.84, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.9000, 13.6600], rot_deg = [35.46, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.6000, 13.9600], rot_deg = [49.69, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.7052, 0.0550, 0.2700], at = [-0.0200, 2.2400, 14.2200], rot_deg = [54.16, 0.0, 0.0], ground = true, grains = true },
-  { box = [0.0500, 0.6500, 0.5600], at = [0.6602, 2.6300, 12.9600], ground = true, grains = true },
-  { box = [0.0500, 0.5000, 0.4800], at = [0.6602, 2.4800, 13.8200], ground = true, grains = true },
-  { box = [0.0500, 0.6500, 0.5600], at = [-0.7003, 2.6300, 12.9600], ground = true, grains = true },
-  { box = [0.0500, 0.5000, 0.4800], at = [-0.7003, 2.4800, 13.8200], ground = true, grains = true }
+  { box = [0.7150, 0.5200, 0.1000], at = [-0.0200, 2.8200, 12.3200], ground = true, grains = true },
+  { box = [0.7150, 0.1200, 0.3600], at = [-0.0200, 2.2600, 12.6200], rot_deg = [18.0, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.1000, 0.4400], at = [-0.0200, 3.2400, 12.7000], rot_deg = [-14.0, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 3.3600, 13.1500], rot_deg = [21.80, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 3.2600, 13.4000], rot_deg = [29.25, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 3.0800, 13.6500], rot_deg = [41.19, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 2.8400, 13.8800], rot_deg = [51.22, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 2.5200, 14.1000], rot_deg = [57.99, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.7150, 0.0700, 0.2800], at = [-0.0200, 2.2000, 14.2800], rot_deg = [60.64, 0.0, 0.0], ground = true, grains = true },
+  { box = [0.0550, 0.7000, 0.6200], at = [0.6700, 2.6800, 12.9200], ground = true, grains = true },
+  { box = [0.0550, 0.5200, 0.5000], at = [0.6700, 2.5000, 13.8200], ground = true, grains = true },
+  { box = [0.0550, 0.7000, 0.6200], at = [-0.7100, 2.6800, 12.9200], ground = true, grains = true },
+  { box = [0.0550, 0.5200, 0.5000], at = [-0.7100, 2.5000, 13.8200], ground = true, grains = true }
 ]
 cut = { sharpness = 0.025, face = { width = 1.4400, height = 0.6500, thickness = 0.0600, at = [-0.0200, 2.1500, 14.3200] } }
 
@@ -478,7 +476,7 @@ name = "cab_hud"
 hold = "hold"
 anchor = "cab_screen"
 needle = "cab_needle_rev"
-from_needle = [0.0000, 0.0000, -0.0060]
+from_needle = [0.0047, 0.0044, -0.0101]
 half = [0.0901, 0.0595]
 rev = "engine.rpm"
 rev_full = 2200

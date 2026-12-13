@@ -1,26 +1,27 @@
-# Hino 500 FM 260 JD wheel rig (6x4)
+# Hino 500 FM 260 JD wheel rig (6x4) - ordered by [[body]] axle order:
+# chassis (tandem_front=0,1; tandem_rear=2,3) -> front_steer (front_axle=4,5)
 [[road_wheel]]
-part = "wheel_fr"
+part = "wheel_mr"
 wheel = 0
 
 [[road_wheel]]
-part = "wheel_fl"
+part = "wheel_ml"
 wheel = 1
 
 [[road_wheel]]
-part = "wheel_mr"
+part = "wheel_rr"
 wheel = 2
 
 [[road_wheel]]
-part = "wheel_ml"
+part = "wheel_rl"
 wheel = 3
 
 [[road_wheel]]
-part = "wheel_rr"
+part = "wheel_fr"
 wheel = 4
 
 [[road_wheel]]
-part = "wheel_rl"
+part = "wheel_fl"
 wheel = 5
 
 [[cylinder]]
