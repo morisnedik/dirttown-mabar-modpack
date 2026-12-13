@@ -561,7 +561,7 @@ rated_rpm = 2100
 # 1400 N m, a C7 tuned for push. Seven gears over a 12.26 final drive: 98:1 in first, about 5.5 km/h at the governor
 # and 160-200 kN at the tyres; direct top gear at 44 km/h. Steps of at most 1.44 shift up at 1890 rpm and land over the
 # 1200 rpm downshift. The tandems drive; the front wheels steer.
-[[road_drive]]
+[[wheel_drive]]
 name = "drive"
 engine = "engine"
 axles = ["front_axle", "tandem_front", "tandem_rear"]
