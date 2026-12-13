@@ -440,3 +440,20 @@ control = "horn"
 file = "horn_2.wav"
 release_s = 3.71
 pitch = 0.972
+
+[[driver]]
+seat = "seat"
+clip = "Drive_Excavator"
+on = "cab_seat_sprung"
+hands = [{ part = "cab_stick_l", mark = "cab_stick_l_grip" }, { part = "cab_stick_r", mark = "cab_stick_r_grip" }]
+feet = [{ part = "cab_travel_l", mark = "cab_travel_l_pad" }, { part = "cab_travel_r", mark = "cab_travel_r_pad" }]
+
+[[screen]]
+name = "cab_hud"
+anchor = "cab_screen"
+needle = "cab_needle_rev"
+from_needle = [-0.065, 0.055, -0.010]
+half = [0.105, 0.068]
+rev = "engine.rpm"
+rev_full = 2200
+gauge_s = 0.15

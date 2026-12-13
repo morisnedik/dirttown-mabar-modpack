@@ -17,9 +17,9 @@ echo   Mod yang akan dipasang:
 echo     1. Native Mod Runtime 0.7.0 + Core Optimizations 0.5.0
 echo     2. Multiplayer Optimizations 0.2.2 (Co-op netcode ^& 16-player)
 echo     3. Mod Loader 3.0.0 (chainloaded otomatis)
-echo     4. CAT 374F XMOR Excavator (Official Format 2 True Add-on)
-echo     5. CAT 395 V24 Excavator (4 varian bucket fixed - Official Format 2)
-echo     6. Class 8 Crawler Dozer V1.0 (Ripper + Bare - Official Format 2)
+echo     4. CAT 374F XMOR + Hino 500 FM 260 JD (Official Format 2 Add-on)
+echo     5. CAT 395 V24 (4 varian, 3D CAT badge, driver ^& cab HUD)
+echo     6. Class 8 Crawler Dozer (3D CAT D8T badge, driver ^& grade HUD)
 echo     7. Road Grading (CAT 140H Motor Grader - Official Format 2)
 echo     8. CAEG Smooth Grading 1.2.0 (F7 smooth, G snap, L anchor)
 echo     9. Real-Life Liveries (Komatsu WA500, HM460) + Performance Optimizer
@@ -174,7 +174,7 @@ echo ====================================================================
 echo   SELESAI! Modpack Dirt Town 0.2.0 siap dimainkan ^& mabar!
 echo ====================================================================
 echo   Kontrol in-game:
-echo     - F10 : Spawner (FROM MODS: CAT 374F XMOR, CAT 395 x4,
+echo     - F10 : Spawner (FROM MODS: CAT 374F XMOR, CAT 395 x4, Hino 500,
 echo             Class 8 Dozer x2, Road Grader 140H; Stock vanilla utuh!)
 echo     - F8  : Menu Native Mods (Core ^& Multiplayer Optimizations)
 echo     - F7 / G / L : CAEG Smooth Grading (Smooth / Snap / Anchor)

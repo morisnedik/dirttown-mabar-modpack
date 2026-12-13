@@ -548,6 +548,7 @@ kind = "hold"
 key = "M"
 
 [[engine]]
+power = 150000
 name = "engine"
 seat = "cab"
 start_s = 0.9

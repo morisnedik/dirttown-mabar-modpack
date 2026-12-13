@@ -45,7 +45,7 @@ if exist "%GAME_DIR%\dt_mods" rmdir /s /q "%GAME_DIR%\dt_mods"
 if exist "%GAME_DIR%\mods" rmdir /s /q "%GAME_DIR%\mods"
 
 for /d %%U in ("%APPDATA%\Dirt Town\*") do (
-    for %%O in (dtm_road_grading class8_dozer class8_dozer_bare cat395 cat374f) do (
+    for %%O in (dtm_road_grading class8_dozer class8_dozer_bare cat395 cat374f hino500) do (
         if exist "%%~fU\mods\%%O" rmdir /s /q "%%~fU\mods\%%O"
     )
 )

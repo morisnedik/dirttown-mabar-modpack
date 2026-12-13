@@ -456,3 +456,41 @@ pitch = 0.2
 control = "horn"
 file = "horn.wav"
 release_s = 3.71
+
+[[driver]]
+seat = "cab"
+clip = "Drive_Dozer"
+on = "cab_seat"
+hands = [{ part = "cab_tiller", mark = "grip_l" }, { part = "cab_blade_lever", mark = "grip_r" }]
+feet = [{}, {}]
+
+[[screen]]
+name = "grade_screen"
+anchor = "cab_screen"
+needle = "cab_needle_rev"
+from_needle = [-0.065, 0.055, -0.010]
+half = [0.105, 0.068]
+hold = "hold"
+rev = "engine.rpm"
+rev_full = 2500
+gauge_s = 0.15
+
+[[light_bar]]
+screen = "grade_screen"
+hold = "hold"
+end = "left"
+at = [-0.130, 0.0, 0.002]
+turn_deg = 0
+height = 0.14
+width = 0.016
+step = 0.02
+
+[[light_bar]]
+screen = "grade_screen"
+hold = "hold"
+end = "right"
+at = [0.130, 0.0, 0.002]
+turn_deg = 0
+height = 0.14
+width = 0.016
+step = 0.02

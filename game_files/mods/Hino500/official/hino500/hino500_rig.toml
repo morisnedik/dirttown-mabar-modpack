@@ -1,0 +1,24 @@
+# Hino 500 FM 260 JD wheel rig (6x4)
+[[road_wheel]]
+part = "wheel_fr"
+wheel = 0
+
+[[road_wheel]]
+part = "wheel_fl"
+wheel = 1
+
+[[road_wheel]]
+part = "wheel_mr"
+wheel = 2
+
+[[road_wheel]]
+part = "wheel_ml"
+wheel = 3
+
+[[road_wheel]]
+part = "wheel_rr"
+wheel = 4
+
+[[road_wheel]]
+part = "wheel_rl"
+wheel = 5

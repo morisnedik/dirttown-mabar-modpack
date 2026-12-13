@@ -1,0 +1,9 @@
+format = 2
+id = "hino500"
+name = "Hino 500 FM 260 JD"
+author = "ACER"
+version = 7
+
+[[item]]
+id = "hino500_dump"
+file = "hino500.toml"

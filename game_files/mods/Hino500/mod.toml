@@ -1,0 +1,6 @@
+name = "Hino 500 FM 260 JD"
+version = "7.0"
+author = "ACER"
+description = "Hino 500 FM 260 JD 6x4 Dump Truck (Official Format 2 True Add-on)."
+loader = "3.0"
+enabled = true
