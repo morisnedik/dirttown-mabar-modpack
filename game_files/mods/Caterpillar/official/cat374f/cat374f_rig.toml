@@ -506,3 +506,43 @@ radius_m = 0.1250
 node = "wheel_r_12"
 side = -1
 radius_m = 0.1250
+
+[[cylinder]]
+base = "boom_l_cyl_base"
+end = "boom_l_cyl_end"
+barrel = "boom_barrel_l"
+shaft = "boom_rod_l"
+barrel_length_m = 2.2696
+pin_axis = [1, 0, 0]
+
+[[cylinder]]
+base = "boom_r_cyl_base"
+end = "boom_r_cyl_end"
+barrel = "boom_barrel_r"
+shaft = "boom_rod_r"
+barrel_length_m = 2.2696
+pin_axis = [1, 0, 0]
+
+[[cylinder]]
+base = "stick_cyl_base"
+end = "stick_cyl_end"
+barrel = "stick_barrel"
+shaft = "stick_rod"
+barrel_length_m = 2.8445
+pin_axis = [1, 0, 0]
+
+[[cylinder]]
+base = "bucket_cyl_base"
+end = "bucket_cyl_end"
+barrel = "bucket_barrel"
+shaft = "bucket_rod"
+barrel_length_m = 2.0265
+pin_axis = [1, 0, 0]
+
+[[cylinder]]
+base = "link_base"
+end = "link_pin"
+barrel = "bucket_link"
+shaft = "link_tail"
+barrel_length_m = 0.8946
+pin_axis = [1, 0, 0]

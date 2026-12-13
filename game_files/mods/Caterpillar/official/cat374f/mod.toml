@@ -1,0 +1,9 @@
+format = 2
+id = "cat374f"
+name = "CAT 374F Excavator (XMOR)"
+author = "ACER"
+version = 1
+
+[[item]]
+id = "cat374f_xmor"
+file = "cat374f.toml"

@@ -14,14 +14,16 @@ echo   Repo: https://github.com/%REPO_OWNER%/%REPO_NAME%
 echo ====================================================================
 echo.
 echo   Mod yang akan dipasang:
-echo     1. Native Mod Runtime 0.6.10-rc9 + Core Optimizations 0.5.0
-echo     2. Mod Loader 3.0.0 (chainloaded otomatis)
-echo     3. Class 8 Crawler Dozer V1.0 (Ripper + Bare - Official Format 2)
-echo     4. CAT 395 V24 Excavator (4 varian bucket fixed - Official Format 2)
-echo     5. Road Grading (CAT 140H Motor Grader - Official Format 2)
-echo     6. CAEG Smooth Grading 1.2.0 (F7 smooth, G snap, L anchor)
-echo     7. Caterpillar 374F + AMI XMOR Bucket + Real-Life Liveries
-echo     8. Performance Optimizer (0.2.0 fixed)
+echo     1. Native Mod Runtime 0.7.0 + Core Optimizations 0.5.0
+echo     2. Multiplayer Optimizations 0.2.2 (Co-op netcode ^& 16-player)
+echo     3. Mod Loader 3.0.0 (chainloaded otomatis)
+echo     4. CAT 374F XMOR Excavator (Official Format 2 True Add-on)
+echo     5. CAT 395 V24 Excavator (4 varian bucket fixed - Official Format 2)
+echo     6. Class 8 Crawler Dozer V1.0 (Ripper + Bare - Official Format 2)
+echo     7. Road Grading (CAT 140H Motor Grader - Official Format 2)
+echo     8. CAEG Smooth Grading 1.2.0 (F7 smooth, G snap, L anchor)
+echo     9. Real-Life Liveries (Komatsu WA500, HM460) + Performance Optimizer
+echo     * Excavator ^& semua bucket vanilla TETAP utuh (tidak ditimpa).
 echo.
 echo   * Aman: dirttown.exe, data.pack, dan save game TIDAK disentuh.
 echo   * Backup otomatis dibuat jika sudah ada mod sebelumnya.
@@ -172,9 +174,9 @@ echo ====================================================================
 echo   SELESAI! Modpack Dirt Town 0.2.0 siap dimainkan ^& mabar!
 echo ====================================================================
 echo   Kontrol in-game:
-echo     - F10 : Spawner (FROM MODS: Class 8 Dozer, CAT 395 x4, Road Grader 140H;
-echo             Stock: Excavator = CAT 374F, Planing Bucket = AMI XMOR)
-echo     - F8  : Menu Core Optimizations ^& Native Mods
+echo     - F10 : Spawner (FROM MODS: CAT 374F XMOR, CAT 395 x4,
+echo             Class 8 Dozer x2, Road Grader 140H; Stock vanilla utuh!)
+echo     - F8  : Menu Native Mods (Core ^& Multiplayer Optimizations)
 echo     - F7 / G / L : CAEG Smooth Grading (Smooth / Snap / Anchor)
 echo.
 echo   Catatan mabar:

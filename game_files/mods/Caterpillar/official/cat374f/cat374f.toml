@@ -1,0 +1,442 @@
+name = "CAT 374F XMOR"
+
+[scripts]
+step = "cat374f_step.luau"
+
+[model]
+file = "cat374f.mesh"
+axes = ["left", "up", "forward"]
+rig = "cat374f_rig.toml"
+inside = ["cab_"]
+
+[[body]]
+name = "frame"
+part = "base"
+origin = [0.0, 0.0, 0.0]
+mass = 32000.0
+shape = [
+  { box = [1.05, 0.30, 2.55], at = [0.0, 0.80, 0.0], ground = false },
+  { box = [0.44, 0.25, 2.50], at = [1.45, 0.60, 0.0], ground = false },
+  { box = [0.44, 0.25, 2.50], at = [-1.45, 0.60, 0.0], ground = false },
+]
+friction = 0.05
+center_of_mass = [0.0, 0.40, -0.10]
+inertia = [280000, 380000, 150000]
+
+[[body]]
+name = "house"
+part = "house"
+origin = [0.0000, 1.2828, 0.0000]
+mass = 24000.0
+shape = [
+  { box = [1.85, 0.95, 2.60], at = [0.0, 2.45, -1.10], ground = false },
+  { box = [0.55, 0.95, 0.90], at = [1.20, 2.60, 1.05], ground = false },
+  { box = [1.75, 0.95, 0.45], at = [0.0, 2.45, -3.50], ground = false },
+]
+friction = 0.05
+center_of_mass = [0.0, 2.35, -2.10]
+
+[[body]]
+name = "boom"
+part = "boom"
+origin = [-0.0200, 2.5695, 0.4573]
+mass = 2800.0
+shape = [
+  { box = [0.48, 0.70, 1.30], at = [-0.0200, 3.2195, 1.7573], ground = true },
+  { box = [0.45, 0.80, 1.50], at = [-0.0200, 3.7695, 4.2573], ground = true },
+  { box = [0.45, 0.65, 1.40], at = [-0.0200, 3.0695, 6.8573], ground = true },
+]
+
+[[body]]
+name = "stick"
+part = "stick"
+origin = [-0.0200, 2.5695, 8.2893]
+mass = 1750.0
+shape = [
+  { box = [0.35, 0.50, 1.10], at = [-0.0200, 2.8695, 9.1893], ground = true },
+  { box = [0.32, 0.42, 1.10], at = [-0.0200, 2.7695, 10.9893], ground = true },
+]
+
+[[body]]
+name = "bucket"
+part = "coupler"
+origin = [-0.0200, 2.5695, 11.9014]
+mass = 1550.0
+shape = [{ box = [0.25, 0.20, 0.28], at = [-0.0200, 2.5695, 12.1514], ground = true }, { box = [0.7202, 0.04, 0.9913], at = [-0.0200, 3.4944, 13.3222], rot_deg = [-22.0, 0.0, 0.0], grains = true }, { box = [0.7202, 0.5642, 0.04], at = [-0.0200, 2.7422, 12.3309], rot_deg = [18.0, 0.0, 0.0], grains = true }, { box = [0.04, 0.6394, 0.8426], at = [0.6602, 2.7422, 13.3222], grains = true }, { box = [0.04, 0.6394, 0.8426], at = [-0.7003, 2.7422, 13.3222], grains = true }]
+cut = { sharpness = 0.025, face = { width = 1.4405, height = 1.05, thickness = 0.05, at = [-0.0200, 2.0104, 14.3635] } }
+
+[[body]]
+name = "rocker"
+part = "rocker"
+origin = [-0.0200, 2.5947, 11.3434]
+mass = 55.0
+center_of_mass = [-0.0200, 2.5947, 11.3434]
+inertia = [120, 120, 120]
+shape = [{ ground = false, box = [0.06, 0.06, 0.06], at = [-0.0200, 2.5947, 11.3434] }]
+
+[[body]]
+name = "slew_ring"
+origin = [0.0000, 1.2828, 0.0000]
+mass = 1400
+center_of_mass = [0.0000, 1.2828, 0.0000]
+inertia = [18000, 52000, 18000]
+shape = [{ ground = false, box = [0.02, 0.01, 0.02], at = [0.0, 1.2678, 0.0] }]
+
+[[body]]
+name = "slew_ring2"
+origin = [0.0000, 1.2828, 0.0000]
+mass = 1400
+center_of_mass = [0.0000, 1.2828, 0.0000]
+inertia = [18000, 52000, 18000]
+shape = [{ ground = false, box = [0.02, 0.01, 0.02], at = [0.08, 1.2678, 0.0] }]
+
+[[body]]
+name = "slew_ring3"
+origin = [0.0000, 1.2828, 0.0000]
+mass = 1400
+center_of_mass = [0.0000, 1.2828, 0.0000]
+inertia = [18000, 52000, 18000]
+shape = [{ ground = false, box = [0.02, 0.01, 0.02], at = [0.16, 1.2678, 0.0] }]
+
+[[body]]
+name = "slew_ring4"
+origin = [0.0000, 1.2828, 0.0000]
+mass = 1400
+center_of_mass = [0.0000, 1.2828, 0.0000]
+inertia = [18000, 52000, 18000]
+shape = [{ ground = false, box = [0.02, 0.01, 0.02], at = [0.24, 1.2678, 0.0] }]
+
+[[joint]]
+name = "slew_joint"
+kind = "hinge"
+parent = "frame"
+child = "slew_ring"
+at = [0.0000, 1.2828, 0.0000]
+axis = [0, -1, 0]
+min_deg = -175
+max_deg = 175
+
+[[joint]]
+name = "slew3_joint"
+kind = "hinge"
+parent = "slew_ring"
+child = "slew_ring2"
+at = [0.0000, 1.2828, 0.0000]
+axis = [0, -1, 0]
+min_deg = -175
+max_deg = 175
+
+[[joint]]
+name = "slew4_joint"
+kind = "hinge"
+parent = "slew_ring2"
+child = "slew_ring3"
+at = [0.0000, 1.2828, 0.0000]
+axis = [0, -1, 0]
+min_deg = -175
+max_deg = 175
+
+[[joint]]
+name = "slew5_joint"
+kind = "hinge"
+parent = "slew_ring3"
+child = "slew_ring4"
+at = [0.0000, 1.2828, 0.0000]
+axis = [0, -1, 0]
+min_deg = -175
+max_deg = 175
+
+[[joint]]
+name = "slew2_joint"
+kind = "hinge"
+parent = "slew_ring4"
+child = "house"
+at = [0.0000, 1.2828, 0.0000]
+axis = [0, -1, 0]
+min_deg = -175
+max_deg = 175
+
+[[joint]]
+name = "boom_joint"
+kind = "hinge"
+parent = "house"
+child = "boom"
+at = [-0.0200, 2.5695, 0.4573]
+axis = [-1, 0, 0]
+min_deg = -45
+max_deg = 65
+
+[[joint]]
+name = "stick_joint"
+kind = "hinge"
+parent = "boom"
+child = "stick"
+at = [-0.0200, 2.5695, 8.2893]
+axis = [1, 0, 0]
+min_deg = 0
+max_deg = 130
+
+[[joint]]
+name = "bucket_joint"
+kind = "hinge"
+parent = "stick"
+child = "bucket"
+at = [-0.0200, 2.5695, 11.9014]
+axis = [1, 0, 0]
+min_deg = -40
+max_deg = 125
+
+[[joint]]
+name = "rocker_joint"
+kind = "hinge"
+parent = "stick"
+child = "rocker"
+at = [-0.0200, 2.5947, 11.3434]
+axis = [1, 0, 0]
+min_deg = -175
+max_deg = 175
+
+[[ram]]
+name = "slew_ram"
+joint = "slew_joint"
+pump = "pump"
+rate_deg = 48.0
+inertia = 52000
+relief = 1800000
+
+[[ram]]
+name = "slew3_ram"
+joint = "slew3_joint"
+pump = "pump"
+rate_deg = 48.0
+inertia = 52000
+relief = 1800000
+
+[[ram]]
+name = "slew4_ram"
+joint = "slew4_joint"
+pump = "pump"
+rate_deg = 48.0
+inertia = 52000
+relief = 1800000
+
+[[ram]]
+name = "slew5_ram"
+joint = "slew5_joint"
+pump = "pump"
+rate_deg = 48.0
+inertia = 52000
+relief = 1800000
+
+[[ram]]
+name = "slew2_ram"
+joint = "slew2_joint"
+pump = "pump"
+rate_deg = 48.0
+inertia = 52000
+relief = 1800000
+
+[[ram]]
+name = "boom_ram"
+joint = "boom_joint"
+pump = "pump"
+ask = "lift.value"
+rate_deg = 19.0
+inertia = 26000
+force = 410000
+lever = 11.4
+
+[[ram]]
+name = "stick_ram"
+joint = "stick_joint"
+pump = "pump"
+ask = "reach.value"
+rate_deg = 28.0
+inertia = 11000
+force = 350000
+lever = 5.4
+
+[[ram]]
+name = "bucket_ram"
+joint = "bucket_joint"
+pump = "pump"
+ask = "tilt.value"
+rate_deg = 48.0
+inertia = 3800
+force = 460000
+lever = 2.1
+
+[[ram]]
+name = "rocker_ram"
+joint = "rocker_joint"
+pump = "pump"
+rate_deg = 200
+relief = 30000
+
+[[track_pair]]
+name = "tracks"
+x = 1.45
+axle_y = 0.16
+stations = 9
+spacing = 0.56
+radius = 0.36
+width = 0.85
+longitudinal_friction = 2.25
+lateral_friction = 0.85
+keyed = 1.0
+shear_gain = 1.5
+flat_length = 0.56
+wear = 3
+rolling_resistance = 0.04
+compact_depth = 0.30
+
+[[seat]]
+name = "seat"
+body = "house"
+part = "cab_seat_sprung"
+spring = { hz = 1.6, damping = 0.35, travel = 0.03 }
+eye = [1.2355, 3.4809, 1.2914]
+fov_deg = 80
+
+[[engine]]
+name = "engine"
+seat = "seat"
+idle_rpm = 900
+rated_rpm = 1900
+power = 362000
+start_s = 1.4
+governor = { range = "range.position", range_rpm = [1500, 1500], demand = "pump.ask", load_rpm = 400, demand_free = 0.3, demand_full = 0.75 }
+
+[[pump]]
+name = "pump"
+engine = "engine"
+
+[[hydrostatic_drive]]
+name = "drive"
+engine = "engine"
+tracks = "tracks"
+top_speed = 2.5
+rimpull = 980000
+pivot_speed = 1.0
+turn_speed = 0.78
+stroke_s = 0.52
+brake_rise_s = 0.1
+left = "track_l.value"
+right = "track_r.value"
+range = { share = "range.value" }
+
+[[control]]
+name = "range"
+kind = "select"
+positions = [0.5, 0.75]
+start = 0
+
+[[control]]
+name = "track_l"
+label = "Left track"
+kind = "axis"
+ends = ["back", "forward"]
+key = ["Up / Down", "Right / Left"]
+pad = "LT / LB"
+stick = "left button 1 / left button 2"
+
+[[control]]
+name = "track_r"
+label = "Right track"
+kind = "axis"
+ends = ["back", "forward"]
+key = ["Up / Down", "Left / Right"]
+pad = "RT / RB"
+stick = "right button 1 / right button 2"
+
+[[control]]
+name = "slew"
+label = "Swing"
+kind = "axis"
+ends = ["left", "right"]
+key = "D / A"
+pad = "LS x"
+stick = "left x"
+
+[[control]]
+name = "lift"
+label = "Boom"
+kind = "axis"
+ends = ["down", "up"]
+key = "K / I"
+pad = "RS y"
+stick = "right y"
+
+[[control]]
+name = "reach"
+label = "Stick"
+kind = "axis"
+ends = ["out", "in"]
+key = "S / W"
+pad = "LS y"
+stick = "left y"
+
+[[control]]
+name = "tilt"
+label = "Bucket"
+kind = "axis"
+ends = ["dump", "curl"]
+key = ["J / L", "LMB / RMB"]
+pad = "-RS x"
+stick = "-right x"
+
+[[control]]
+name = "horn"
+kind = "hold"
+label = "Horn"
+key = "M"
+
+[[engine_voice]]
+name = "moteur"
+engine = "engine"
+gain = 0.0
+load_lift = 0.45
+cylinders = 6
+samples = [{ file = "moteur_1.wav", rpm = 1000 }, { file = "moteur_2.wav", rpm = 1473, at_rpm = 1500 }, { file = "moteur_3.wav", rpm = 1745, at_rpm = 1800 }]
+sample_gain = 1.57
+sample_load_db = 3.0
+start = { file = "excavator_start.wav", gain = 1.6, fade_s = 0.5 }
+
+[[pump_voice]]
+pump = "pump"
+relief = { file = "relief_valve_hiss.wav", gain = 0.275 }
+whine = true
+
+[[track_voice]]
+speeds = { left = "drive.left_speed", right = "drive.right_speed" }
+hits = ["excavator_track_hit_1.wav", "excavator_track_hit_2.wav", "excavator_track_hit_3.wav", "excavator_track_hit_4.wav", "excavator_track_hit_5.wav", "excavator_track_hit_6.wav", "excavator_track_hit_7.wav", "excavator_track_hit_8.wav", "excavator_track_hit_9.wav", "excavator_track_hit_10.wav", "excavator_track_hit_11.wav", "excavator_track_hit_12.wav", "excavator_track_hit_13.wav", "excavator_track_hit_14.wav", "excavator_track_hit_15.wav", "excavator_track_hit_16.wav", "excavator_track_hit_17.wav", "excavator_track_hit_18.wav", "excavator_track_hit_19.wav", "excavator_track_hit_20.wav", "excavator_track_hit_21.wav", "excavator_track_hit_22.wav", "excavator_track_hit_23.wav", "excavator_track_hit_24.wav"]
+beds = [{ file = "excavator_track_bed_1.wav", speed = 1.5 }]
+hit_gain = 1.0
+bed_gain = 2.0
+bed_stretch = 1.25
+full_speed = 1.5
+pick_spread = 0.35
+pitch_spread = 0.075
+level_spread_db = 2.0
+asphalt_hz = 20000
+dirt_hz = 5000
+grass_hz = 4500
+gravel_hz = 8000
+mud_hz = 2500
+snow_hz = 3000
+asphalt_gain = 2.0
+gravel_gain = 1.4
+
+[[klonk]]
+name = "klonk"
+files = ["excavator_klonk_3.wav", "excavator_klonk_8.wav", "excavator_klonk_7.wav", "excavator_klonk_1.wav", "excavator_klonk_6.wav", "excavator_klonk_2.wav", "excavator_klonk_4.wav", "excavator_klonk_on_hard.wav", "excavator_klonk_5.wav"]
+spread = 0.35
+rattle_s = 0.12
+gain = 1.5
+pitch = 0.2
+
+[[horn]]
+control = "horn"
+file = "horn_2.wav"
+release_s = 3.71
+pitch = 0.972
